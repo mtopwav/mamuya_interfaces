@@ -1770,7 +1770,7 @@ function ManagerLoans() {
       setPaymentMethodInput('');
       const smsNote =
         response.sms?.sent
-          ? ` SMS sent to customer (payment: TZS ${Number(response.sms.amountPaid ?? addAmount).toLocaleString('en-US')}).`
+          ? ` SMS sent (paid: TZS ${Number(response.sms.amountPaid ?? addAmount).toLocaleString('en-US')}, total debt: TZS ${Number(response.sms.totalLoanRemain ?? amountRemain).toLocaleString('en-US')}).`
           : response.sms && !response.sms.skipped && response.sms.error
             ? ` Payment saved but SMS failed: ${response.sms.error}`
             : '';

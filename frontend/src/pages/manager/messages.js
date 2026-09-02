@@ -851,7 +851,7 @@ function ManagerMessages() {
                             <th>Name</th>
                             <th>Phone</th>
                             <th>Group</th>
-                            <th>Amount remain</th>
+                            <th>Total debt</th>
                           </tr>
                         </thead>
                         <tbody>
