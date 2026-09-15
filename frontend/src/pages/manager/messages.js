@@ -648,9 +648,9 @@ function ManagerMessages() {
               <span>
                 <strong>Auto loan reminders:</strong>{' '}
                 {autoReminder.enabled && autoReminder.onfonConfigured
-                  ? `Every day 7:00–9:00 AM (${autoReminder.timezone || 'Africa/Dar_es_Salaam'}) — loan customers with balance above ${(
+                  ? `Every ${autoReminder.intervalDays ?? 3} days, 7:00–9:00 AM (${autoReminder.timezone || 'Africa/Dar_es_Salaam'}) — loan customers with total debt above ${(
                       autoReminder.minRemainTzs ?? LOAN_RECIPIENT_MIN_REMAIN
-                    ).toLocaleString()} TZS, max 1 SMS per customer per day.`
+                    ).toLocaleString()} TZS.`
                   : autoReminder.enabled
                     ? 'Onfon SMS not configured on server.'
                     : 'Disabled on server (LOAN_REMINDER_ENABLED=false).'}
