@@ -118,7 +118,7 @@ function ManagerLoans() {
     const loadPayments = async () => {
       try {
         const [response, sparepartsResponse] = await Promise.all([
-          getPayments(),
+          getPayments({ includeToday: '1' }),
           getSpareParts()
         ]);
         if (response.success && response.payments) setPayments(response.payments);
@@ -1606,7 +1606,7 @@ function ManagerLoans() {
       setAddLoanStatus('Pending');
 
       // Refresh payments list (UI still uses payments as source-of-truth).
-      const refreshed = await getPayments();
+      const refreshed = await getPayments({ includeToday: '1' });
       if (refreshed.success && refreshed.payments) setPayments(refreshed.payments);
     } catch (error) {
       Swal.fire({
@@ -1713,7 +1713,7 @@ function ManagerLoans() {
       if (!response.success) throw new Error(response.message || 'Failed to update');
       
       // Reload data from database to ensure we have the latest values
-      const refreshResponse = await getPayments();
+      const refreshResponse = await getPayments({ includeToday: '1' });
       if (refreshResponse.success && refreshResponse.payments) {
         setPayments(refreshResponse.payments);
       } else {

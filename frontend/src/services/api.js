@@ -97,7 +97,6 @@ export const apiRequest = async (endpoint, options = {}) => {
       throw new Error(typeof msg === "string" ? msg : "API request failed");
     }
 
-    console.log("✅ API Response:", data);
     return data;
 
   } catch (error) {

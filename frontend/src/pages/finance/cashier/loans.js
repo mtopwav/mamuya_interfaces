@@ -39,33 +39,33 @@ function getReceivedSumQueryParams(timeFilter, customDateFrom, customDateTo) {
   const pad = (n) => String(n).padStart(2, '0');
   const toYmd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
-  if (timeFilter === 'all') return {};
+  if (timeFilter === 'all') return { includeToday: '1' };
 
   if (timeFilter === 'custom') {
     const from = String(customDateFrom || '').trim();
     const to = String(customDateTo || '').trim();
-    if (!from || !to) return {};
-    return { receivedSumFrom: from, receivedSumTo: to };
+    if (!from || !to) return { includeToday: '1' };
+    return { receivedSumFrom: from, receivedSumTo: to, includeToday: '1' };
   }
 
   const end = new Date();
   if (timeFilter === 'today') {
     const ymd = toYmd(end);
-    return { receivedSumFrom: ymd, receivedSumTo: ymd };
+    return { receivedSumFrom: ymd, receivedSumTo: ymd, includeToday: '1' };
   }
   if (timeFilter === 'week') {
     const start = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    return { receivedSumFrom: toYmd(start), receivedSumTo: toYmd(end) };
+    return { receivedSumFrom: toYmd(start), receivedSumTo: toYmd(end), includeToday: '1' };
   }
   if (timeFilter === 'month') {
     const start = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-    return { receivedSumFrom: toYmd(start), receivedSumTo: toYmd(end) };
+    return { receivedSumFrom: toYmd(start), receivedSumTo: toYmd(end), includeToday: '1' };
   }
-  return {};
+  return { includeToday: '1' };
 }
 
 function getDisplayedAmountReceived(payment, receivedSumQueryParams) {
-  const usePeriod = Object.keys(receivedSumQueryParams || {}).length > 0;
+  const usePeriod = Boolean(receivedSumQueryParams?.receivedSumFrom && receivedSumQueryParams?.receivedSumTo);
   if (!usePeriod) return Number(payment.amount_received) || 0;
   return Number(payment.amount_received_in_range) || 0;
 }

@@ -49,6 +49,7 @@ function ManagerTransactions() {
   const [statusFilter, setStatusFilter] = useState('All');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
+  const [visibleCount, setVisibleCount] = useState(40);
   const [payments, setPayments] = useState([]);
   const [currentDateTime, setCurrentDateTime] = useState(getCurrentDateTime());
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -140,6 +141,10 @@ function ManagerTransactions() {
     const t = setInterval(() => setCurrentDateTime(getCurrentDateTime()), 1000);
     return () => clearInterval(t);
   }, [navigate]);
+
+  useEffect(() => {
+    setVisibleCount(40);
+  }, [searchTerm, statusFilter, dateFrom, dateTo]);
 
   // Load logo as data URL for printing (same approach as sales/payments)
   useEffect(() => {
@@ -1158,6 +1163,7 @@ function ManagerTransactions() {
 
     return matchesSearch && matchesStatus;
   });
+  const visiblePayments = filteredPayments.slice(0, visibleCount);
 
   const pendingCount = paymentsInDateRange.filter((p) => {
     if (p.status !== 'Pending') return false;
@@ -1374,7 +1380,7 @@ function ManagerTransactions() {
                     </td>
                   </tr>
                 ) : (
-                  filteredPayments.map((payment) => {
+                  visiblePayments.map((payment) => {
                     // Use database values directly
                     const total = getPaymentTotalAmount(payment);
                     const receivedFromDB = Number(payment.amount_received) || 0;
@@ -1575,6 +1581,17 @@ function ManagerTransactions() {
               </tbody>
               </table>
             </div>
+            {filteredPayments.length > visibleCount && (
+              <div style={{ display: 'flex', justifyContent: 'center', padding: '16px 0 4px' }}>
+                <button
+                  type="button"
+                  className="action-btn primary"
+                  onClick={() => setVisibleCount((count) => count + 40)}
+                >
+                  Show more ({filteredPayments.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
           </section>
         </div>
       </div>
