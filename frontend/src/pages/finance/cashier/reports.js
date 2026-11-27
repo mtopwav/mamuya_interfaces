@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -21,7 +24,8 @@ import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
 import logo from '../../../images/logo.png';
 import { getPayments } from '../../../services/api';
-import { formatDateTime, getCurrentDateTime } from '../../../utils/dateTime';
+import { getCurrentDateTime } from '../../../utils/dateTime';
+
 import { useTranslation } from '../../../utils/useTranslation';
 
 /** Local calendar date YYYY-MM-DD (cashier reports are today-only). */
@@ -102,7 +106,7 @@ function CashierReports() {
     }, 1000);
 
     return () => clearInterval(dateTimeInterval);
-  }, [navigate]);
+  }, [navigate, t.errorTitle, t.failedToLoadReports]);
 
   // Load logo as data URL for printing (so it appears in new window)
   useEffect(() => {
@@ -166,12 +170,7 @@ function CashierReports() {
     }).format(amount || 0);
   };
 
-  const formatPrice = (amount) => {
-    return new Intl.NumberFormat('en-US', {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(parseFloat(amount) || 0);
-  };
+  
 
   const isMobilePaymentMethod = (method) => {
     const raw = String(method || '').toLowerCase().trim();
@@ -213,21 +212,10 @@ function CashierReports() {
     return compact.includes('yas');
   };
 
-  const isLoanPaymentMethod = (method) => {
-    const raw = String(method || '').toLowerCase().trim();
-    if (!raw) return false;
-    return raw === 'loan' || raw.includes('loan');
-  };
+  
 
   /** Remaining balance (same idea as loans page): DB value or total − discount − received */
-  const getAmountRemain = (p) => {
-    const dbRemain = p.amount_remain != null ? Number(p.amount_remain) : null;
-    if (dbRemain != null && !Number.isNaN(dbRemain)) return dbRemain;
-    const total = Number(p.total_amount) || 0;
-    const discount = Number(p.discount_amount) || 0;
-    const received = Number(p.amount_received) || 0;
-    return Math.max(0, total - discount - received);
-  };
+  
 
   const getStatusLabel = (status) => {
     if (status === 'Approved') return t.approved;
@@ -407,13 +395,7 @@ function CashierReports() {
     }
   };
 
-  const paymentMethodForPrintRowScoped = (p) => {
-    if (paymentMethodFilter === 'all') return paymentMethodForPrintRow(p);
-    const sel = getSelectedChannelForPrint(p);
-    if (sel?.isMultiLine) return sel.label;
-    if (sel) return `${sel.label} · ${formatCurrency(sel.val)}`;
-    return paymentMethodForPrintRow(p);
-  };
+  
 
   const amountReceivedForPrintRowScoped = (p) => {
     if (paymentMethodFilter === 'all') return amountReceivedSumForPrintRow(p);
@@ -774,17 +756,12 @@ function CashierReports() {
   // Cards totals should be sum of:
   // - Loans page transactions (payment_type=loan, Approved)
   // - Receipts page transactions (not Pending, and not loan type)
-  const isLoanPaymentType = (p) =>
-    String(p?.payment_type ?? '').trim().toLowerCase() === 'loan';
   const isSalesPaymentType = (p) =>
     String(p?.payment_type ?? '').trim().toLowerCase() === 'sales';
-  const loansForCards = dateAndSearchPayments.filter(
-    (p) => isLoanPaymentType(p) && p.status === 'Approved'
-  );
   const receiptsForCards = dateAndSearchPayments.filter(
     (p) => isSalesPaymentType(p) && p.status !== 'Pending'
   );
-  const cardsPayments = [...loansForCards, ...receiptsForCards];
+  
 
   const toNum = (v) => Number(v) || 0;
 
@@ -796,10 +773,10 @@ function CashierReports() {
   const mpesaTotal = receiptsForCards.reduce((sum, p) => sum + toNum(p.mpesa), 0);
   const yasTotal = receiptsForCards.reduce((sum, p) => sum + toNum(p.mix_by_yas), 0);
 
-  const totalCount = cardsPayments.length;
-  const pendingCount = 0;
-  const approvedCount = cardsPayments.filter((p) => p.status === 'Approved').length;
-  const rejectedCount = cardsPayments.filter((p) => p.status === 'Rejected').length;
+  
+  
+  
+  
 
   const totalDirectSales = cashTotal + bankTotal + airtelTotal + mpesaTotal + yasTotal;
 

@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import { 
   FaChartLine, 
@@ -22,7 +25,8 @@ import { getPayments, getCustomers } from '../../services/api';
 import { getCurrentDateTime } from '../../utils/dateTime';
 import ThemeToggle from '../../components/ThemeToggle';
 import LanguageSelector from '../../components/LanguageSelector';
-import { getUnviewedOperationsCount, markAllOperationsAsViewed } from '../../utils/notifications';
+import { getUnviewedOperationsCount } from '../../utils/notifications';
+
 import { useTranslation } from '../../utils/useTranslation';
 import Swal from 'sweetalert2';
 
@@ -178,7 +182,7 @@ function SalesDashboard() {
       clearInterval(dateTimeInterval);
       window.removeEventListener('unviewedOperationsChanged', updateNotificationCount);
     };
-  }, [navigate]);
+  }, [navigate, t.justNow, t.minutesAgo, t.min, t.mins, t.hoursAgo, t.hour, t.hours, t.daysAgo, t.day, t.days, t.unknownCustomer, t.pending, t.approved, t.rejected, t.saleDescription]);
 
   // Show loading while checking authentication
   if (loading) {

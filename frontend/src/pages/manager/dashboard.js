@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { FaChartLine, FaBars, FaSignOutAlt, FaUser, FaMoneyBillWave, FaChartBar, FaShoppingCart, FaFileInvoice, FaReceipt, FaCalendarAlt, FaCheckCircle, FaTimesCircle, FaClock, FaBox, FaUsers, FaEnvelope } from 'react-icons/fa';
 import Swal from 'sweetalert2';

@@ -1,24 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader, { InlineDataLoader } from '../../components/PageLoader';
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import {
-  FaChartLine,
-  FaBox,
-  FaUsers,
-  FaBars,
-  FaSignOutAlt,
-  FaUser,
-  FaCreditCard,
-  FaFileInvoice,
-  FaInfoCircle,
-  FaSearch,
-  FaTimes,
-  FaPlus,
-  FaCalendarAlt,
-  FaBell
-} from 'react-icons/fa';
+import { FaChartLine, FaBox, FaUsers, FaBars, FaSignOutAlt, FaUser, FaCreditCard, FaFileInvoice, FaInfoCircle, FaSearch, FaTimes, FaCalendarAlt, FaBell } from 'react-icons/fa';
+
 import './dashboard.css';
+import './generateSalesForm.css';
 import logo from '../../images/logo.png';
 import { getCustomers, getSpareParts, createPayment } from '../../services/api';
 import { getCurrentDateTime } from '../../utils/dateTime';
@@ -361,7 +350,7 @@ function GenerateSales() {
       return;
     }
 
-    const customer = customers.find(c => String(c.id) === String(selectedCustomerId));
+    
 
     try {
       // Build helper list with quantities and prices
@@ -529,7 +518,7 @@ function GenerateSales() {
 
         {/* Content */}
         <div className="dashboard-content">
-          <div className="dashboard-card">
+          <div className="dashboard-card sale-form-card">
             <div className="card-header">
               <h2>Generate Sales</h2>
             </div>
@@ -537,304 +526,174 @@ function GenerateSales() {
               {loadingData ? (
                 <InlineDataLoader message={t.loadingCustomersParts || 'Loading customers and spare parts...'} />
               ) : (
-                <form onSubmit={handleGenerateSale} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-                  <div style={{ gridColumn: '1 / -1' }}>
-                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                      Price type
-                      <select
-                        value={priceType}
-                        onChange={(e) => setPriceType(e.target.value)}
-                        style={{ width: '100%', maxWidth: '280px', padding: '10px', marginTop: '5px', border: '1px solid #ddd', borderRadius: '5px', outline: 'none' }}
+                <form className="sale-form" onSubmit={handleGenerateSale}>
+                  <div className="sale-form__price">
+                    <span className="sale-form__label">Price type</span>
+                    <div className="sale-form__segment" role="group" aria-label="Price type">
+                      <button
+                        type="button"
+                        className={priceType === 'retail' ? 'is-active' : ''}
+                        onClick={() => setPriceType('retail')}
                       >
-                        <option value="retail">Retail price</option>
-                        <option value="wholesale">Wholesale price</option>
-                      </select>
-                    </label>
+                        Retail price
+                      </button>
+                      <button
+                        type="button"
+                        className={priceType === 'wholesale' ? 'is-active' : ''}
+                        onClick={() => setPriceType('wholesale')}
+                      >
+                        Wholesale price
+                      </button>
+                    </div>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <label>
-                      {t.customer} *
-                      <div className="customer-search-container" style={{ position: 'relative', marginTop: '5px' }}>
-                        <div style={{ position: 'relative' }}>
-                          <FaSearch style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#666', zIndex: 1 }} />
+
+                  <div className="sale-form__grid">
+                    <section className="sale-form__panel">
+                      <h3 className="sale-form__panel-title">{t.customer}</h3>
+                      <label className="sale-field">
+                        <span className="sale-form__label">{t.customer} *</span>
+                        <div className="sale-search customer-search-container">
+                          <FaSearch className="sale-search__icon" />
                           <input
                             type="text"
+                            className="sale-input sale-input--search"
                             value={customerSearchInput}
                             onChange={handleCustomerSearchChange}
                             onFocus={handleCustomerFieldFocus}
                             placeholder={t.searchCustomer}
                             required={!selectedCustomerId}
-                            style={{ 
-                              width: '100%', 
-                              padding: '10px 10px 10px 40px', 
-                              border: '1px solid #ddd',
-                              borderRadius: '5px',
-                              outline: 'none'
-                            }}
                           />
+                          {showCustomerDropdown && filteredCustomers.length > 0 && (
+                            <div className="sale-menu">
+                              {filteredCustomers.map(customer => (
+                                <button
+                                  type="button"
+                                  key={customer.id}
+                                  className="sale-menu__item"
+                                  onClick={() => handleCustomerSelect(customer)}
+                                >
+                                  <span className="sale-menu__title">{capitalizeName(customer.name)}</span>
+                                  <span className="sale-menu__meta">{customer.phone}</span>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                          {showCustomerDropdown && filteredCustomers.length === 0 && (
+                            <div className="sale-menu sale-menu--empty">No customers found</div>
+                          )}
                         </div>
-                        {showCustomerDropdown && filteredCustomers.length > 0 && (
-                          <div style={{
-                            position: 'absolute',
-                            top: '100%',
-                            left: 0,
-                            right: 0,
-                            backgroundColor: 'white',
-                            border: '1px solid #ddd',
-                            borderRadius: '5px',
-                            boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-                            maxHeight: '200px',
-                            overflowY: 'auto',
-                            zIndex: 1000,
-                            marginTop: '5px'
-                          }}>
-                            {filteredCustomers.map(customer => (
-                              <div
-                                key={customer.id}
-                                onClick={() => handleCustomerSelect(customer)}
-                                style={{
-                                  padding: '12px 15px',
-                                  cursor: 'pointer',
-                                  borderBottom: '1px solid #f0f0f0',
-                                  display: 'flex',
-                                  justifyContent: 'space-between',
-                                  alignItems: 'center',
-                                  transition: 'background-color 0.2s'
-                                }}
-                                onMouseEnter={(e) => e.target.style.backgroundColor = '#f5f7fa'}
-                                onMouseLeave={(e) => e.target.style.backgroundColor = 'white'}
-                              >
-                                <div>
-                                  <div style={{ fontWeight: '500', color: '#2c3e50' }}>
-                                    {capitalizeName(customer.name)}
-                                  </div>
-                                  <div style={{ fontSize: '0.85rem', color: '#666', marginTop: '2px' }}>
-                                    {customer.phone}
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                        {showCustomerDropdown && filteredCustomers.length === 0 && (
-                          <div style={{
-                            position: 'absolute',
-                            top: '100%',
-                            left: 0,
-                            right: 0,
-                            backgroundColor: 'white',
-                            border: '1px solid #ddd',
-                            borderRadius: '5px',
-                            boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-                            padding: '12px 15px',
-                            zIndex: 1000,
-                            marginTop: '5px',
-                            color: '#666'
-                          }}>
-                            No customers found
-                          </div>
-                        )}
-                      </div>
-                    </label>
+                      </label>
+                      <label className="sale-field">
+                        <span className="sale-form__label">{t.phone}</span>
+                        <input
+                          type="text"
+                          className="sale-input sale-input--readonly"
+                          value={customerPhone}
+                          readOnly
+                          placeholder={t.customerPhonePlaceholder}
+                        />
+                      </label>
+                    </section>
 
-                    <label>
-                      {t.phone}
-                      <input
-                        type="text"
-                        value={customerPhone}
-                        readOnly
-                        placeholder={t.customerPhonePlaceholder}
-                        style={{ width: '100%', padding: '10px', marginTop: '5px', backgroundColor: '#f5f7fa' }}
-                      />
-                    </label>
+                    <section className="sale-form__panel">
+                      <h3 className="sale-form__panel-title">{t.addSparePart}</h3>
+                      <label className="sale-field">
+                        <span className="sale-form__label">{t.totalAmount}</span>
+                        <input
+                          type="text"
+                          className="sale-input sale-input--total"
+                          value={totalPrice ? `TZS ${formatPrice(totalPrice)}` : 'TZS 0'}
+                          readOnly
+                        />
+                      </label>
+                      <label className="sale-field">
+                        <span className="sale-form__label">{t.addSparePart}</span>
+                        <div className="sale-search part-search-container">
+                          <FaSearch className="sale-search__icon" />
+                          <input
+                            type="text"
+                            className="sale-input sale-input--search"
+                            value={partSearchInput}
+                            onChange={handlePartSearchChange}
+                            onFocus={() => setShowPartDropdown(true)}
+                            placeholder={t.searchSparePart}
+                          />
+                          {showPartDropdown && partSearchInput && filteredParts.length > 0 && (
+                            <div className="sale-menu">
+                              {filteredParts.map(part => (
+                                <button
+                                  type="button"
+                                  key={part.id}
+                                  className="sale-menu__item"
+                                  onClick={() => handlePartSelect(part)}
+                                >
+                                  <span className="sale-menu__title">{capitalizeName(part.name)}</span>
+                                  <span className="sale-menu__meta">
+                                    {part.partNumber} - {part.brand} - TZS {formatPrice(priceType === 'wholesale' ? (part.wholesale_price ?? part.unitPrice) : (part.retail_price ?? part.unitPrice))}
+                                  </span>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                          {showPartDropdown && partSearchInput && filteredParts.length === 0 && (
+                            <div className="sale-menu sale-menu--empty">No spare parts found</div>
+                          )}
+                        </div>
+                      </label>
+                    </section>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <label>
-                      {t.totalAmount}
-                      <input
-                        type="text"
-                        value={totalPrice ? `TZS ${formatPrice(totalPrice)}` : 'TZS 0'}
-                        readOnly
-                        style={{ width: '100%', padding: '10px', marginTop: '5px', backgroundColor: '#f5f7fa', fontWeight: 'bold', fontSize: '1.1em' }}
-                      />
-                    </label>
-
-                    <label>
-                      {t.addSparePart}
-                      <div className="part-search-container" style={{ position: 'relative', marginTop: '5px' }}>
-                        <div style={{ position: 'relative' }}>
-                          <FaSearch style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#666', zIndex: 1 }} />
-                            <input
-                              type="text"
-                              value={partSearchInput}
-                              onChange={handlePartSearchChange}
-                              onFocus={() => setShowPartDropdown(true)}
-                              placeholder={t.searchSparePart}
-                              style={{ 
-                                width: '100%', 
-                                padding: '10px 10px 10px 40px', 
-                                border: '1px solid #ddd',
-                                borderRadius: '5px',
-                                outline: 'none'
-                              }}
-                            />
-                        </div>
-                        {showPartDropdown && partSearchInput && filteredParts.length > 0 && (
-                          <div style={{
-                            position: 'absolute',
-                            top: '100%',
-                            left: 0,
-                            right: 0,
-                            backgroundColor: 'white',
-                            border: '1px solid #ddd',
-                            borderRadius: '5px',
-                            boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-                            maxHeight: '200px',
-                            overflowY: 'auto',
-                            zIndex: 1000,
-                            marginTop: '5px'
-                          }}>
-                            {filteredParts.map(part => (
-                              <div
-                                key={part.id}
-                                onClick={() => handlePartSelect(part)}
-                                style={{
-                                  padding: '12px 15px',
-                                  cursor: 'pointer',
-                                  borderBottom: '1px solid #f0f0f0',
-                                  display: 'flex',
-                                  justifyContent: 'space-between',
-                                  alignItems: 'center',
-                                  transition: 'background-color 0.2s'
-                                }}
-                                onMouseEnter={(e) => e.target.style.backgroundColor = '#f5f7fa'}
-                                onMouseLeave={(e) => e.target.style.backgroundColor = 'white'}
-                              >
-                                <div>
-                                  <div style={{ fontWeight: '500', color: '#2c3e50' }}>
-                                    {capitalizeName(part.name)}
-                                  </div>
-                                  <div style={{ fontSize: '0.85rem', color: '#666', marginTop: '2px' }}>
-                                    {part.partNumber} - {part.brand} - TZS {formatPrice(priceType === 'wholesale' ? (part.wholesale_price ?? part.unitPrice) : (part.retail_price ?? part.unitPrice))}
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                        {showPartDropdown && partSearchInput && filteredParts.length === 0 && (
-                          <div style={{
-                            position: 'absolute',
-                            top: '100%',
-                            left: 0,
-                            right: 0,
-                            backgroundColor: 'white',
-                            border: '1px solid #ddd',
-                            borderRadius: '5px',
-                            boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-                            padding: '12px 15px',
-                            zIndex: 1000,
-                            marginTop: '5px',
-                            color: '#666'
-                          }}>
-                            No spare parts found
-                          </div>
-                        )}
+                  {selectedParts.length > 0 && (
+                    <div className="sale-parts">
+                      <div className="sale-parts__head">
+                        <span>{t.selectedParts}</span>
+                        <span className="sale-parts__count">{selectedParts.length}</span>
                       </div>
-                    </label>
-
-                    {/* Selected Parts List */}
-                    {selectedParts.length > 0 && (
-                      <div style={{ marginTop: '10px' }}>
-                        <label style={{ marginBottom: '10px', display: 'block', fontWeight: '500' }}>
-                          {t.selectedParts} ({selectedParts.length})
-                        </label>
-                        <div style={{ 
-                          border: '1px solid #ddd', 
-                          borderRadius: '5px', 
-                          maxHeight: '300px', 
-                          overflowY: 'auto',
-                          backgroundColor: '#f9f9f9'
-                        }}>
-                          {selectedParts.map((selectedPart, index) => {
-                            const unitPrice = getUnitPrice(selectedPart.part);
-                            const partTotal = unitPrice * Number(selectedPart.quantity);
-                            return (
-                              <div
-                                key={selectedPart.partId}
-                                style={{
-                                  padding: '12px 15px',
-                                  borderBottom: index < selectedParts.length - 1 ? '1px solid #eee' : 'none',
-                                  display: 'flex',
-                                  justifyContent: 'space-between',
-                                  alignItems: 'center',
-                                  gap: '10px'
-                                }}
-                              >
-                                <div style={{ flex: 1 }}>
-                                  <div style={{ fontWeight: '500', color: '#2c3e50', marginBottom: '5px' }}>
-                                    {capitalizeName(selectedPart.part.name)}
-                                  </div>
-                                  <div style={{ fontSize: '0.85rem', color: '#666', marginBottom: '8px' }}>
-                                    {selectedPart.part.partNumber} - TZS {formatPrice(getUnitPrice(selectedPart.part))} each ({priceType === 'wholesale' ? 'wholesale' : 'retail'})
-                                  </div>
-                                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <span style={{ fontSize: '0.9rem', color: '#666' }}>{t.quantity}:</span>
+                      <ul className="sale-parts__list">
+                        {selectedParts.map((selectedPart) => {
+                          const unitPrice = getUnitPrice(selectedPart.part);
+                          const partTotal = unitPrice * Number(selectedPart.quantity);
+                          return (
+                            <li key={selectedPart.partId} className="sale-part">
+                              <div className="sale-part__main">
+                                <div className="sale-part__name">{capitalizeName(selectedPart.part.name)}</div>
+                                <div className="sale-part__meta">
+                                  {selectedPart.part.partNumber} - TZS {formatPrice(getUnitPrice(selectedPart.part))} each ({priceType === 'wholesale' ? 'wholesale' : 'retail'})
+                                </div>
+                                <div className="sale-part__qty">
+                                  <label>
+                                    <span>{t.quantity}</span>
                                     <input
                                       type="text"
                                       inputMode="numeric"
+                                      className="sale-input sale-input--qty"
                                       placeholder="Enter quantity"
                                       value={selectedPart.quantity === 0 ? '' : selectedPart.quantity}
                                       onChange={(e) => handleUpdatePartQuantity(selectedPart.partId, e.target.value)}
-                                      style={{
-                                        width: '80px',
-                                        padding: '5px 8px',
-                                        border: '1px solid #ddd',
-                                        borderRadius: '3px',
-                                        outline: 'none'
-                                      }}
                                     />
-                                    <span style={{ fontSize: '0.9rem', color: '#666', marginLeft: '10px' }}>
-                                      {t.total} ({priceType === 'wholesale' ? 'wholesale' : 'retail'}): TZS {formatPrice(partTotal)}
-                                    </span>
-                                  </div>
+                                  </label>
+                                  <span className="sale-part__line-total">
+                                    {t.total} ({priceType === 'wholesale' ? 'wholesale' : 'retail'}): TZS {formatPrice(partTotal)}
+                                  </span>
                                 </div>
-                                <button
-                                  type="button"
-                                  onClick={() => handleRemovePart(selectedPart.partId)}
-                                  style={{
-                                    padding: '8px 12px',
-                                    backgroundColor: '#dc3545',
-                                    color: 'white',
-                                    border: 'none',
-                                    borderRadius: '5px',
-                                    cursor: 'pointer',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '5px',
-                                    fontSize: '0.9rem'
-                                  }}
-                                  onMouseEnter={(e) => e.target.style.backgroundColor = '#c82333'}
-                                  onMouseLeave={(e) => e.target.style.backgroundColor = '#dc3545'}
-                                >
-                                  <FaTimes /> {t.remove}
-                                </button>
                               </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                              <button
+                                type="button"
+                                className="sale-part__remove"
+                                onClick={() => handleRemovePart(selectedPart.partId)}
+                              >
+                                <FaTimes /> {t.remove}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
 
-                  <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', marginTop: '10px' }}>
-                    <button
-                      type="submit"
-                      className="action-btn primary"
-                      style={{ padding: '10px 20px', fontSize: '1rem' }}
-                    >
-                      <FaFileInvoice style={{ marginRight: '8px' }} />
+                  <div className="sale-form__actions">
+                    <button type="submit" className="sale-submit">
+                      <FaFileInvoice />
                       {t.generateSale}
                     </button>
                   </div>

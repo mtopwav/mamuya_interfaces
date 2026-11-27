@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../../../utils/useTranslation';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import {
   FaChartLine,
@@ -275,11 +278,7 @@ function AccountantInvoices() {
     setShowAddModal(true);
   };
 
-  const formatAmountDisplay = (value) => {
-    const digits = String(value).replace(/\D/g, '');
-    if (digits === '') return '';
-    return Number(digits).toLocaleString('en-US', { maximumFractionDigits: 0 });
-  };
+  
 
   const getSparepartById = (id) => spareparts.find((sp) => String(sp.id) === String(id));
   const getWholesalePrice = (sp) => parseFloat(sp?.wholesale_price) || 0;
@@ -499,7 +498,7 @@ function AccountantInvoices() {
 
   const getInvoicePrintHtml = (inv) => {
     const dateStr = formatDateInvoice(inv.date);
-    const dueStr = inv.due_date ? formatDateInvoice(inv.due_date) : '—';
+    
     const amountNum = parseAmount(inv.amount);
     const amountStr = formatCurrency(inv.amount);
     const trnNo = inv.tin || '182-150-770';

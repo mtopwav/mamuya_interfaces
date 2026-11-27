@@ -1,30 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import {
-  FaChartLine,
-  FaBox,
-  FaUsers,
-  FaBars,
-  FaSignOutAlt,
-  FaUser,
-  FaPlus,
-  FaSearch,
-  FaEdit,
-  FaTrash,
-  FaPhone,
-  FaIdCard,
-  FaMapMarkerAlt,
-  FaCreditCard,
-  FaInfoCircle,
-  FaFileInvoice,
-  FaCalendarAlt,
-  FaBell
-} from 'react-icons/fa';
+import { FaChartLine, FaBox, FaUsers, FaBars, FaSignOutAlt, FaUser, FaPlus, FaSearch, FaEdit, FaPhone, FaIdCard, FaMapMarkerAlt, FaCreditCard, FaInfoCircle, FaFileInvoice, FaCalendarAlt, FaBell } from 'react-icons/fa';
+
 import './customer_info.css';
 import logo from '../../images/logo.png';
-import { getCustomers, addCustomer, updateCustomer, deleteCustomer } from '../../services/api';
+import { getCustomers, addCustomer, updateCustomer } from '../../services/api';
+
 import { getCurrentDateTime } from '../../utils/dateTime';
 import ThemeToggle from '../../components/ThemeToggle';
 import LanguageSelector from '../../components/LanguageSelector';
@@ -427,47 +413,7 @@ function CustomerInfo() {
     }
   };
 
-  const handleDelete = async (id) => {
-    const customer = customers.find(cust => cust.id === id);
-    const result = await Swal.fire({
-      title: 'Are you sure?',
-      text: `Do you want to delete ${customer?.name || 'this customer'}? This action cannot be undone.`,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#dc3545',
-      cancelButtonColor: '#6c757d',
-      confirmButtonText: 'Yes, delete it!',
-      cancelButtonText: 'Cancel',
-      reverseButtons: true
-    });
-
-    if (result.isConfirmed) {
-      try {
-        // Call API to delete customer
-        const response = await deleteCustomer(id);
-
-        if (response.success) {
-          setCustomers(customers.filter(cust => cust.id !== id));
-
-          Swal.fire({
-            title: 'Deleted!',
-            text: 'Customer has been deleted.',
-            icon: 'success',
-            timer: 2000,
-            showConfirmButton: false
-          });
-        }
-      } catch (error) {
-        console.error('Error deleting customer:', error);
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: error.message || 'Failed to delete customer. Please try again.',
-          confirmButtonColor: '#1a3a5f'
-        });
-      }
-    }
-  };
+  
 
   // Get today's date for filtering
   const today = new Date();

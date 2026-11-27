@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -28,7 +31,8 @@ import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
 import logo from '../../../images/logo.png';
 import { getPayments, updatePaymentDetails } from '../../../services/api';
-import { formatDateTime, getCurrentDateTime } from '../../../utils/dateTime';
+import { getCurrentDateTime } from '../../../utils/dateTime';
+
 import { useTranslation } from '../../../utils/useTranslation';
 import { buildReceiptPrintDocument } from '../../../utils/receiptPrintHtml';
 
@@ -147,7 +151,7 @@ function CashierReceipts() {
     }, 1000);
 
     return () => clearInterval(dateTimeInterval);
-  }, [navigate]);
+  }, [navigate, t.errorTitle, t.failedToLoadPayments]);
 
   // Load logo as data URL for printing
   useEffect(() => {

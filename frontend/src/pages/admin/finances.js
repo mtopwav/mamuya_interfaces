@@ -1,37 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import {
-  FaChartLine,
-  FaBox,
-  FaMoneyBillAlt,
-  FaUsers,
-  FaShoppingCart,
-  FaBars,
-  FaSignOutAlt,
-  FaChartBar,
-  FaCog,
-  FaUser,
-  FaEnvelope,
-  FaTags,
-  FaPlus,
-  FaSearch,
-  FaEdit,
-  FaTrash,
-  FaCalculator,
-  FaCashRegister,
-  FaPhone,
-  FaIdCard,
-  FaEye,
-  FaEyeSlash,
-  FaCheckCircle,
-  FaTimesCircle,
-  FaClock,
-  FaHistory,
-  FaCalendarAlt,
-  FaBell
-} from 'react-icons/fa';
+import { FaChartLine, FaBox, FaMoneyBillAlt, FaUsers, FaShoppingCart, FaBars, FaSignOutAlt, FaChartBar, FaCog, FaUser, FaEnvelope, FaTags, FaSearch, FaEdit, FaTrash, FaCalculator, FaCashRegister, FaPhone, FaIdCard, FaEye, FaEyeSlash, FaCheckCircle, FaTimesCircle, FaClock, FaHistory, FaCalendarAlt, FaBell } from 'react-icons/fa';
+
 import './categories&brands.css';
 import logo from '../../images/logo.png';
 import {
@@ -60,7 +35,7 @@ function Finances() {
   const [addingEmployee, setAddingEmployee] = useState(false);
   const [updatingEmployee, setUpdatingEmployee] = useState(false);
   const [employees, setEmployees] = useState([]);
-  const [payments, setPayments] = useState([]);
+  const [, setPayments] = useState([]);
   const [operations, setOperations] = useState([]);
   const [currentDateTime, setCurrentDateTime] = useState('');
   const [dateFormatVersion, setDateFormatVersion] = useState(0); // Force re-render when format changes

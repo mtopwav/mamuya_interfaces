@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -45,7 +48,7 @@ function Employees() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showViewModal, setShowViewModal] = useState(false);
-  const [selectedEmployee, setSelectedEmployee] = useState(null);
+  const [selectedEmployee] = useState(null);
   const [editingEmployee, setEditingEmployee] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const [addingEmployee, setAddingEmployee] = useState(false);
@@ -504,18 +507,7 @@ function Employees() {
   };
 
   // Official email service providers
-  const allowedEmailProviders = [
-    'gmail.com',
-    'yahoo.com',
-    'icloud.com',
-    'outlook.com',
-    'hotmail.com',
-    'aol.com',
-    'protonmail.com',
-    'zoho.com',
-    'mail.com',
-    'yandex.com'
-  ];
+  
 
   return (
     <div className="employees-container">

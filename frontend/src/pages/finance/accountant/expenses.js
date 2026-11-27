@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../../../utils/useTranslation';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import {
   FaChartLine,

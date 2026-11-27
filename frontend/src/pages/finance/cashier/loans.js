@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -538,20 +541,7 @@ function CashierLoans() {
           .map((p, idx) => `<tr><td class="tc">${idx + 1}</td><td>${String(p.customer_name || '—').replace(/</g, '&lt;').toUpperCase()}</td><td>${(p.customer_phone || '—').replace(/</g, '&lt;')}</td><td class="tr">${formatPrice((Number(p.total_amount) || 0) - (Number(p.discount_amount) || 0))}</td><td class="tr">${formatPrice(getAmountRemain(p))}</td><td class="tr">${formatPrice(getDisplayedAmountReceived(p, receivedSumQueryParams))}</td><td>${(p.payment_method || '—').replace(/</g, '&lt;')}</td><td>${(p.status || '—').replace(/</g, '&lt;')}</td></tr>`)
           .join('')
       : '<tr><td colspan="8" style="text-align:center">No loans found</td></tr>';
-    const numberToWords = (n) => {
-      const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
-      const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
-      const num = Math.floor(parseFloat(n) || 0);
-      if (num === 0) return 'Zero';
-      const g = (x) => {
-        if (x < 20) return ones[x];
-        if (x < 100) return tens[Math.floor(x / 10)] + (x % 10 ? ' ' + ones[x % 10] : '');
-        return ones[Math.floor(x / 100)] + ' Hundred' + (x % 100 ? ' ' + g(x % 100) : '');
-      };
-      if (num < 1000) return g(num);
-      if (num < 1000000) return g(Math.floor(num / 1000)) + ' Thousand' + (num % 1000 ? ' ' + g(num % 1000) : '');
-      return String(num);
-    };
+    
     w.document.write(`<!DOCTYPE html>
 <html>
 <head>
@@ -749,24 +739,10 @@ function CashierLoans() {
         </tr>`;
 
     // Minimal number-to-words helper (same intention as receipts.js).
-    const numberToWords = (n) => {
-      const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
-      const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
-      const num = Math.floor(parseFloat(n) || 0);
-      if (num === 0) return 'Zero';
-      const g = (x) => {
-        if (x < 20) return ones[x];
-        if (x < 100) return tens[Math.floor(x / 10)] + (x % 10 ? ' ' + ones[x % 10] : '');
-        return ones[Math.floor(x / 100)] + ' Hundred' + (x % 100 ? ' ' + g(x % 100) : '');
-      };
-      if (num < 1000) return g(num);
-      if (num < 1000000) return g(Math.floor(num / 1000)) + ' Thousand' + (num % 1000 ? ' ' + g(num % 1000) : '');
-      if (num < 1000000000) return g(Math.floor(num / 1000000)) + ' Million' + (num % 1000000 ? ' ' + numberToWords(num % 1000000) : '');
-      return String(num);
-    };
+    
 
     const paymentMethod = String(payment.payment_method || '—').replace(/</g, '&lt;');
-    const statusText = String(payment.status || '—').replace(/</g, '&lt;');
+    
 
     const cashBreakdown = Number(payment?.cash) || 0;
     const bankBreakdown = Number(payment?.bank_transfer) || 0;

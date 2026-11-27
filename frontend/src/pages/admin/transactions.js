@@ -1,34 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import {
-  FaChartLine,
-  FaBars,
-  FaSignOutAlt,
-  FaUser,
-  FaSearch,
-  FaFilter,
-  FaEye,
-  FaCheckCircle,
-  FaTimesCircle,
-  FaClock,
-  FaReceipt,
-  FaTags,
-  FaBox,
-  FaShoppingCart,
-  FaUsers,
-  FaMoneyBillAlt,
-  FaEnvelope,
-  FaCog,
-  FaCalendarAlt,
-  FaChartBar,
-  FaFileInvoice,
-  FaMoneyBillWave,
-  FaArrowDown,
-  FaArrowUp,
-  FaTrash,
-} from 'react-icons/fa';
+import { FaChartLine, FaBars, FaSignOutAlt, FaUser, FaSearch, FaFilter, FaEye, FaCheckCircle, FaTimesCircle, FaClock, FaTags, FaBox, FaShoppingCart, FaUsers, FaMoneyBillAlt, FaEnvelope, FaCog, FaCalendarAlt, FaChartBar, FaTrash } from 'react-icons/fa';
+
+
+
+
+
 import '../finance/accountant/dashboard.css';
 import '../finance/accountant/transactions.css';
 import logo from '../../images/logo.png';
@@ -233,14 +215,10 @@ function AdminTransactions() {
   const approvedPaymentsForTable = filteredPayments.filter((p) => isApprovedPayment(p));
   const dateApprovedPayments = dateFilteredPayments.filter((p) => isApprovedPayment(p));
 
-  const totalAmount = filteredPayments.reduce((sum, p) => sum + (Number(p.total_amount) || 0), 0);
-  const approvedCount = filteredPayments.filter((p) => isApprovedPayment(p)).length;
-  const pendingCount = filteredPayments.filter((p) => {
-    const total = Number(p.total_amount) || 0;
-    const received = Number(p.amount_received) || 0;
-    return p.status === 'Pending' && total - received > 0;
-  }).length;
-  const rejectedCount = filteredPayments.filter((p) => p.status === 'Rejected').length;
+  
+  
+  
+  
 
   const getMethod = (p) => (p.payment_method || '').toLowerCase();
 
@@ -275,12 +253,7 @@ function AdminTransactions() {
       : sum;
   }, 0);
 
-  const totalAmountRemain = approvedPaymentsForTable.reduce((sum, p) => {
-    const total = Number(p.total_amount) || 0;
-    const received = Number(p.amount_received) || 0;
-    const remain = total - received;
-    return sum + Math.max(0, remain);
-  }, 0);
+  
 
   const parseRevenueAmount = (value) => {
     if (value == null) return 0;
@@ -296,7 +269,7 @@ function AdminTransactions() {
     })
     .reduce((sum, r) => sum + parseRevenueAmount(r.amount), 0);
 
-  const totalAmountReceived = totalCash + totalBankTransfer + totalMpesa + totalMixByYas + totalAirtelMoney;
+  
 
   const cardsApprovedCount = dateFilteredPayments.filter((p) => isApprovedPayment(p)).length;
   const cardsTotalAmountRemain = dateApprovedPayments.reduce((sum, p) => {

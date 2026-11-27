@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -14,35 +17,9 @@ import {
 import { Bar } from 'react-chartjs-2';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import { 
-  FaChartLine, 
-  FaBox, 
-  FaMoneyBillAlt, 
-  FaUsers, 
-  FaShoppingCart,
-  FaBars,
-  FaSignOutAlt,
-  FaChartBar,
-  FaCog,
-  FaUser,
-  FaEnvelope,
-  FaPlus,
-  FaSearch,
-  FaEdit,
-  FaTrash,
-  FaEye,
-  FaTag,
-  FaTags,
-  FaWarehouse,
-  FaMoneyBillWave,
-  FaBarcode,
-  FaLayerGroup,
-  FaIndustry,
-  FaCalendarAlt,
-  FaBell,
-  FaDownload,
-  FaPrint
-} from 'react-icons/fa';
+import { FaChartLine, FaBox, FaMoneyBillAlt, FaUsers, FaShoppingCart, FaBars, FaSignOutAlt, FaChartBar, FaCog, FaUser, FaEnvelope, FaPlus, FaSearch, FaEdit, FaTrash, FaEye, FaTag, FaTags, FaBarcode, FaLayerGroup, FaIndustry, FaCalendarAlt, FaBell, FaDownload, FaPrint } from 'react-icons/fa';
+
+
 import './spareparts.css';
 import logo from '../../images/logo.png';
 import { getCategories, getBrands, addSparePart, getSpareParts, updateSparePart, deleteSparePart } from '../../services/api';
@@ -77,7 +54,7 @@ function SpareParts() {
   /** Current stock when opening edit; form quantity is the amount to add. */
   const [editAvailableQuantity, setEditAvailableQuantity] = useState(null);
   const [addingPart, setAddingPart] = useState(false);
-  const [updatingPart, setUpdatingPart] = useState(false);
+
   const [spareParts, setSpareParts] = useState([]);
   const [currentDateTime, setCurrentDateTime] = useState('');
   const [notificationCount, setNotificationCount] = useState(0);
@@ -603,7 +580,7 @@ function SpareParts() {
     return { status: 'In Stock', className: 'qty-high' };
   };
 
-  const statuses = ['In Stock', 'Low Stock', 'Out of Stock', 'Discontinued'];
+  
 
   const buildManagerStyleInventoryDocument = () => {
     const safe = (v) => String(v ?? '').replace(/</g, '&lt;');

@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader } from '../../components/PageLoader';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import PageLoader from '../../components/PageLoader';
+
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -209,7 +211,7 @@ function ManagerLoans() {
   };
 
   /** Pre-discount total from line items; falls back to total_amount + discount if DB total is already net. */
-  const getLoanGrossTotal = (payment) => {
+  const getLoanGrossTotal = useCallback((payment) => {
     if (!payment) return 0;
     if (payment.items && payment.items.length > 0) {
       const fromItems = payment.items.reduce((sum, item) => {
@@ -228,15 +230,15 @@ function ManagerLoans() {
     const discount = Number(payment.discount_amount) || 0;
     const fromDb = Number(payment.total_amount) || 0;
     return discount > 0 ? fromDb + discount : fromDb;
-  };
+  }, []);
 
-  const getLoanDiscountAmount = (payment) => Number(payment?.discount_amount) || 0;
+  const getLoanDiscountAmount = useCallback((payment) => Number(payment?.discount_amount) || 0, []);
 
-  const getLoanNetTotal = (payment) => {
+  const getLoanNetTotal = useCallback((payment) => {
     const gross = getLoanGrossTotal(payment);
     const discount = getLoanDiscountAmount(payment);
     return Math.max(0, gross - discount);
-  };
+  }, [getLoanDiscountAmount, getLoanGrossTotal]);
 
   function mergeLoanPaymentChannelTotals(payment, paymentMethod, addAmount) {
     const add = Number(addAmount) || 0;
@@ -326,23 +328,7 @@ function ManagerLoans() {
   };
 
   // Countdown until 24h after approval. Decreases every second. Format: HH:MM:SS.
-  const formatSendMessageCountdown = (approvedAt) => {
-    if (!approvedAt) return '—';
-    try {
-      const approved = new Date(approvedAt);
-      if (isNaN(approved.getTime())) return '—';
-      const deadline = new Date(approved.getTime() + 24 * 60 * 60 * 1000);
-      const remainingMs = deadline.getTime() - now.getTime();
-      if (remainingMs <= 0) return 'Due';
-      const totalSec = Math.floor(remainingMs / 1000);
-      const h = Math.floor(totalSec / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    } catch (error) {
-      return '—';
-    }
-  };
+  
 
   const handleView = (payment) => {
     setSelectedPayment(payment);
@@ -1144,13 +1130,7 @@ function ManagerLoans() {
     printWindow.print();
   };
 
-  const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-TZ', {
-      style: 'currency',
-      currency: 'TZS',
-      minimumFractionDigits: 0
-    }).format(amount || 0);
-  };
+  
 
   const formatDateInvoice = (dateStr) => {
     if (!dateStr) return '—';
@@ -1798,13 +1778,13 @@ function ManagerLoans() {
   };
 
   // Helper: get amount remain for a payment (from DB or calculated)
-  const getAmountRemain = (p) => {
+  const getAmountRemain = useCallback((p) => {
     const dbRemain = p.amount_remain != null ? Number(p.amount_remain) : null;
     if (dbRemain != null && !Number.isNaN(dbRemain)) return Math.max(0, dbRemain);
     const net = getLoanNetTotal(p);
     const received = Number(p.amount_received) || 0;
     return Math.max(0, net - received);
-  };
+  }, [getLoanNetTotal]);
 
   const isDateOnSameCalendarDay = (dateString, refNow) => {
     if (!dateString) return false;
@@ -1901,7 +1881,7 @@ function ManagerLoans() {
   const approvedLoansCount = loansWithRemain.filter((p) => getLoanStatus(p) === 'Approved').length;
   const rejectedLoansCount = loansWithRemain.filter((p) => getLoanStatus(p) === 'Rejected').length;
 
-  const oldLoansCount = oldLoansBase.length;
+  
 
   // For Add Loan modal: show customer name for selected Payment ID.
   const selectedAddLoanPayment = loansForAdd.find((p) => String(p.id) === String(addLoanPaymentId));
@@ -1960,7 +1940,7 @@ function ManagerLoans() {
     showAddLoanModal,
     selectedAddLoanPayment,
     addLoanPaymentId,
-    // getAmountRemain is stable within render scope
+    getAmountRemain,
   ]);
 
   const totalAmountRemain = filteredLoans.reduce((sum, p) => {

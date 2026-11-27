@@ -1,30 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import {
-  FaBars,
-  FaBox,
-  FaCalendarAlt,
-  FaChartBar,
-  FaChartLine,
-  FaCheckCircle,
-  FaClock,
-  FaCreditCard,
-  FaDownload,
-  FaEdit,
-  FaEye,
-  FaFileInvoice,
-  FaMoneyBillWave,
-  FaPrint,
-  FaReceipt,
-  FaSearch,
-  FaSignOutAlt,
-  FaTimesCircle,
-  FaUser,
-  FaUsers,
-} from 'react-icons/fa';
+import { FaBars, FaCalendarAlt, FaChartBar, FaChartLine, FaCheckCircle, FaClock, FaCreditCard, FaEdit, FaEye, FaFileInvoice, FaMoneyBillWave, FaPrint, FaReceipt, FaSearch, FaSignOutAlt, FaTimesCircle, FaUser, FaUsers } from 'react-icons/fa';
+
+
 import '../../sales/payments.css';
+
 import '../../manager/loans.css';
 import logo from '../../../images/logo.png';
 import ThemeToggle from '../../../components/ThemeToggle';

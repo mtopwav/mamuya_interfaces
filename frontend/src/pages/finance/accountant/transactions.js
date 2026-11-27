@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../../../utils/useTranslation';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import {
   FaChartLine,
@@ -348,17 +351,12 @@ function AccountantTransactions() {
   const loanPaidTotal = loanPaidPayments.reduce((sum, p) => sum + (Number(p.amount_received) || 0), 0);
   const loanPaidCount = loanPaidPayments.length;
 
-  const loanPaidCashTotal = loanPaidPayments.reduce((sum, p) => sum + toNum(p.cash), 0);
-  const loanPaidBankTotal = loanPaidPayments.reduce((sum, p) => sum + toNum(p.bank_transfer), 0);
+  
+  
   const loanPaidAirtelTotal = loanPaidPayments.reduce((sum, p) => sum + toNum(p.airtel_money), 0);
   const loanPaidMpesaTotal = loanPaidPayments.reduce((sum, p) => sum + toNum(p.mpesa), 0);
   const loanPaidYasTotal = loanPaidPayments.reduce((sum, p) => sum + toNum(p.mix_by_yas), 0);
-  const loanPaidCreditTotal = loanPaidPayments
-    .filter((p) => {
-      const m = String(p.payment_method || '').trim().toLowerCase();
-      return m === 'credit' || m === 'credit card';
-    })
-    .reduce((sum, p) => sum + toNum(p.amount_received), 0);
+  
 
   const totalDirectSales = cashTotal + bankTotal + airtelTotal + mpesaTotal + yasTotal;
   const totalAmountReceivedForCards = totalDirectSales + loanPaidTotal;
@@ -391,60 +389,26 @@ function AccountantTransactions() {
     return p.status === 'Approved' || (p.status === 'Pending' && total - received === 0);
   };
 
-  const totalAmount = filteredPayments.reduce((sum, p) => sum + (Number(p.total_amount) || 0), 0);
-  const approvedCount = filteredPayments.filter((p) => isApprovedPayment(p)).length;
-  const pendingCount = filteredPayments.filter((p) => {
-    const total = Number(p.total_amount) || 0;
-    const received = Number(p.amount_received) || 0;
-    return p.status === 'Pending' && total - received > 0;
-  }).length;
-  const rejectedCount = filteredPayments.filter((p) => p.status === 'Rejected').length;
+  
+  
+  
+  
 
   // Only show approved transactions in the table
   const approvedPaymentsForTable = filteredPayments.filter((p) => isApprovedPayment(p));
 
-  const totalAmountLabelByTime = () => {
-    if (dateFrom && dateTo) return `Total amount (${dateFrom} to ${dateTo})`;
-    if (dateFrom) return `Total amount (from ${dateFrom})`;
-    if (dateTo) return `Total amount (until ${dateTo})`;
-    return 'Total amount (all time)';
-  };
-
-  const getMethod = (p) => (p.payment_method || '').toLowerCase();
+  
 
   // Totals by payment method – use amount_received so cards show actual cash/bank/mobile received
-  const totalCash = approvedPaymentsForTable.reduce(
-    (sum, p) => (getMethod(p).includes('cash') ? sum + (Number(p.amount_received) || 0) : sum),
-    0
-  );
+  
 
-  const totalBankTransfer = approvedPaymentsForTable.reduce(
-    (sum, p) =>
-      getMethod(p).includes('bank') || getMethod(p).includes('transfer')
-        ? sum + (Number(p.amount_received) || 0)
-        : sum,
-    0
-  );
+  
 
-  const totalMobilePayments = approvedPaymentsForTable.reduce(
-    (sum, p) =>
-      getMethod(p).includes('mobile') ||
-      getMethod(p).includes('mpesa') ||
-      getMethod(p).includes('tigo') ||
-      getMethod(p).includes('airtel')
-        ? sum + (Number(p.amount_received) || 0)
-        : sum,
-    0
-  );
+  
 
-  const totalAmountRemain = approvedPaymentsForTable.reduce((sum, p) => {
-    const total = Number(p.total_amount) || 0;
-    const received = Number(p.amount_received) || 0;
-    const remain = total - received;
-    return sum + Math.max(0, remain);
-  }, 0);
+  
 
-  const totalAmountReceived = totalCash + totalBankTransfer + totalMobilePayments;
+  
 
   const getStatusClass = (status) => {
     if (status === 'Approved') return 'approved';

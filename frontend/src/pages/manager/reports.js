@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader } from '../../components/PageLoader';
+import PageLoader, { InlineDataLoader } from '../../components/PageLoader';
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {

@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -327,30 +330,7 @@ function CashierDashboard() {
   ];
 
   // Chart data for payment methods (period totals)
-  const paymentMethodsData = {
-    labels: [t.cash, t.bankTransfer || 'Bank Transfer', t.airtelMoney || 'Airtel Money', 'M-Pesa', t.mixByYas || 'Mix by YAS'],
-    datasets: [
-      {
-        label: t.paymentMethods,
-        data: [periodCash, periodBank, periodAirtel, periodMpesa, periodYas],
-        backgroundColor: [
-          'rgba(40, 167, 69, 0.8)',
-          'rgba(0, 123, 255, 0.8)',
-          'rgba(23, 162, 184, 0.8)',
-          'rgba(255, 193, 7, 0.8)',
-          'rgba(108, 117, 125, 0.8)'
-        ],
-        borderColor: [
-          'rgba(40, 167, 69, 1)',
-          'rgba(0, 123, 255, 1)',
-          'rgba(23, 162, 184, 1)',
-          'rgba(255, 193, 7, 1)',
-          'rgba(108, 117, 125, 1)'
-        ],
-        borderWidth: 2
-      }
-    ]
-  };
+  
 
   // Calculate hourly sales by payment method from period transactions
   const calculateHourlySales = () => {

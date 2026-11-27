@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -26,7 +29,8 @@ import {
 } from 'react-icons/fa';
 import './payments.css';
 import logo from '../../images/logo.png';
-import { getPayments, updatePaymentDetails, updatePaymentStatus, apiRequest, getSpareParts } from '../../services/api';
+import { getPayments, updatePaymentStatus, apiRequest, getSpareParts } from '../../services/api';
+
 import { getCurrentDateTime } from '../../utils/dateTime';
 import ThemeToggle from '../../components/ThemeToggle';
 import LanguageSelector from '../../components/LanguageSelector';

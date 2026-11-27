@@ -573,7 +573,7 @@ export const sendBulkSms = async (payload) => {
   }
 };
 
-export default {
+const api = {
   testConnection,
   login,
   healthCheck,
@@ -598,3 +598,5 @@ export default {
   deleteCustomer,
   createPayment
 };
+
+export default api;

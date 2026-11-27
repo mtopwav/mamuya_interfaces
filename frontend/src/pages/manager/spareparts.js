@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader } from '../../components/PageLoader';
+import PageLoader, { TableDataLoader } from '../../components/PageLoader';
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -283,8 +284,8 @@ function ManagerSpareparts() {
             })
             .join('');
 
-    const totalQty = sortedParts.reduce((s, p) => s + (Number(p.quantity) || 0), 0);
-    const lowQtyCount = sortedParts.filter((p) => (Number(p.quantity) || 0) < LOW_STOCK_THRESHOLD).length;
+    
+    
 
     reportWindow.document.write(`
       <!DOCTYPE html>

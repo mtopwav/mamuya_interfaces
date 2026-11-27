@@ -1,33 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import {
-  FaChartLine,
-  FaBars,
-  FaSignOutAlt,
-  FaUser,
-  FaSearch,
-  FaCreditCard,
-  FaFileInvoice,
-  FaCashRegister,
-  FaChartBar,
-  FaCheckCircle,
-  FaTimesCircle,
-  FaClock,
-  FaUsers,
-  FaBox,
-  FaEye,
-  FaCalendarAlt,
-  FaEdit,
-  FaPrint
-} from 'react-icons/fa';
+import { FaChartLine, FaBars, FaSignOutAlt, FaUser, FaSearch, FaCreditCard, FaFileInvoice, FaChartBar, FaCheckCircle, FaTimesCircle, FaClock, FaUsers, FaBox, FaEye, FaCalendarAlt, FaEdit, FaPrint } from 'react-icons/fa';
+
 import '../../sales/payments.css';
 import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
 import logo from '../../../images/logo.png';
 import { getPayments, updatePaymentStatus, updatePaymentDetails, returnPayment } from '../../../services/api';
-import { formatDateTime, getCurrentDateTime } from '../../../utils/dateTime';
+import { getCurrentDateTime } from '../../../utils/dateTime';
+
 import { useTranslation } from '../../../utils/useTranslation';
 import { buildReceiptPrintDocument } from '../../../utils/receiptPrintHtml';
 
@@ -150,7 +136,7 @@ function CashierTransactions() {
     }, 1000);
 
     return () => clearInterval(dateTimeInterval);
-  }, [navigate]);
+  }, [navigate, t.errorTitle, t.failedToLoadTransactions]);
 
   useEffect(() => {
     if (typeof logo !== 'string' || !logo) return;
@@ -756,9 +742,9 @@ function CashierTransactions() {
       String(payment.id).includes(term) ||
       (payment.employee_name && payment.employee_name.toLowerCase().includes(term));
 
-    const total = getTotalAmount(payment);
-    const received = getReceivedAmountForMethod(payment);
-    const amountRemain = total - received;
+    
+    
+    
     const displayApproved = payment.status === 'Approved';
     const displayPending = payment.status === 'Pending';
     const matchesStatus =
@@ -1117,9 +1103,9 @@ function CashierTransactions() {
                       </td>
                       <td>
                         {(() => {
-                          const total = getTotalAmount(payment);
-                          const received = getReceivedAmountForMethod(payment);
-                          const amountRemain = total - received;
+                          
+                          
+                          
                           const displayStatus =
                             payment.status === 'Rejected'
                               ? 'Rejected'

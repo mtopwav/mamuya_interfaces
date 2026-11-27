@@ -1,21 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../../../utils/useTranslation';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../../components/PageLoader';
+import PageLoader from '../../../components/PageLoader';
+
+
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
-import {
-  FaChartLine,
-  FaMoneyBillAlt,
-  FaBars,
-  FaSignOutAlt,
-  FaUser,
-  FaArrowUp,
-  FaArrowDown,
-  FaFileInvoice,
-  FaReceipt,
-  FaChartBar,
-  FaMoneyBillWave,
-  FaArrowRight,
-} from 'react-icons/fa';
+import { FaChartLine, FaBars, FaSignOutAlt, FaUser, FaArrowUp, FaArrowDown, FaFileInvoice, FaReceipt, FaChartBar, FaMoneyBillWave, FaArrowRight } from 'react-icons/fa';
+
 import './dashboard.css';
 import logo from '../../../images/logo.png';
 import { getRevenues, getExpenses } from '../../../services/api';

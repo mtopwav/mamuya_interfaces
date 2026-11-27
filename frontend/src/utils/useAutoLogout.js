@@ -69,6 +69,6 @@ export default function useAutoLogout({ enabled, inactivityMs, warningMs = 30000
       if (warningTimerId) window.clearTimeout(warningTimerId);
       events.forEach((ev) => window.removeEventListener(ev, resetTimer));
     };
-  }, [enabled, inactivityMs]);
+  }, [enabled, inactivityMs, warningMs]);
 }
 

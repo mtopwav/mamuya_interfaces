@@ -1,29 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import {
-  FaChartLine,
-  FaBox,
-  FaUsers,
-  FaBars,
-  FaSignOutAlt,
-  FaUser,
-  FaSearch,
-  FaEye,
-  FaTag,
-  FaTags,
-  FaWarehouse,
-  FaMoneyBillWave,
-  FaBarcode,
-  FaLayerGroup,
-  FaIndustry,
-  FaCreditCard,
-  FaInfoCircle,
-  FaFileInvoice,
-  FaCalendarAlt,
-  FaBell
-} from 'react-icons/fa';
+import { FaChartLine, FaBox, FaUsers, FaBars, FaSignOutAlt, FaUser, FaSearch, FaTag, FaTags, FaWarehouse, FaMoneyBillWave, FaBarcode, FaLayerGroup, FaIndustry, FaCreditCard, FaInfoCircle, FaFileInvoice, FaCalendarAlt, FaBell } from 'react-icons/fa';
+
 import './spareparts.css';
 import logo from '../../images/logo.png';
 import { getSpareParts } from '../../services/api';
@@ -41,7 +24,7 @@ function SalesSpareParts() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [showViewModal, setShowViewModal] = useState(false);
-  const [selectedPart, setSelectedPart] = useState(null);
+  const [selectedPart] = useState(null);
   const [spareParts, setSpareParts] = useState([]);
   const [currentDateTime, setCurrentDateTime] = useState(getCurrentDateTime());
   const [notificationCount, setNotificationCount] = useState(0);
@@ -186,10 +169,7 @@ function SalesSpareParts() {
       .join(' ');
   };
 
-  const handleView = (part) => {
-    setSelectedPart(part);
-    setShowViewModal(true);
-  };
+  
 
   const filteredParts = spareParts.filter(part =>
     (part.partName && part.partName.toLowerCase().includes(searchTerm.toLowerCase())) ||
@@ -204,8 +184,8 @@ function SalesSpareParts() {
   );
 
   // Calculate statistics - only in stock and out of stock counts
-  const inStockParts = spareParts.filter(part => part.status === 'In Stock').length;
-  const outOfStockParts = spareParts.filter(part => part.status === 'Out of Stock').length;
+  
+  
 
   return (
     <div className="spareparts-container">

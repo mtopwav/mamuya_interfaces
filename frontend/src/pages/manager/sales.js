@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader } from '../../components/PageLoader';
+import PageLoader, { TableDataLoader } from '../../components/PageLoader';
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -231,8 +232,8 @@ function ManagerSales() {
 
   const totalSalesCount = payments.length;
   const approvedCount = payments.filter((p) => p.status === 'Approved').length;
-  const pendingCount = payments.filter((p) => p.status === 'Pending').length;
-  const rejectedCount = payments.filter((p) => p.status === 'Rejected').length;
+  
+  
   const totalAmount = payments.reduce((sum, p) => sum + getPaymentTotalAmount(p), 0);
   const todayStart = new Date(now);
   todayStart.setHours(0, 0, 0, 0);

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader, { MiniLoader } from '../../components/PageLoader';
+
+
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -106,41 +108,7 @@ function Sales() {
     loadPayments();
 
     // Load data for generate sales modal
-    const loadGenerateSalesData = async () => {
-      setLoadingData(true);
-      try {
-        const [customersRes, employeesRes, sparePartsRes] = await Promise.all([
-          getCustomers(),
-          getEmployees(),
-          getSpareParts()
-        ]);
-
-        if (customersRes.success && customersRes.customers) {
-          setCustomers(customersRes.customers);
-        }
-
-        if (employeesRes.success && employeesRes.employees) {
-          setEmployees(employeesRes.employees);
-        }
-
-        if (sparePartsRes.success && sparePartsRes.spareParts) {
-          const formattedParts = sparePartsRes.spareParts.map(p => ({
-            id: p.id,
-            name: p.part_name,
-            partNumber: p.part_number,
-            brand: p.brand_name || 'Unknown',
-            wholesale_price: p.wholesale_price != null ? Number(p.wholesale_price) : null,
-            retail_price: p.retail_price != null ? Number(p.retail_price) : null,
-            status: p.status
-          }));
-          setSpareParts(formattedParts);
-        }
-      } catch (error) {
-        console.error('Error loading generate sales data:', error);
-      } finally {
-        setLoadingData(false);
-      }
-    };
+    
 
     // Initialize and update current date/time every second
     setCurrentDateTime(getCurrentDateTime());
@@ -796,19 +764,14 @@ function Sales() {
   });
 
   // Calculate statistics
-  const totalSales = filteredPayments.reduce(
-    (sum, p) => sum + (parseFloat(p.total_amount) || 0),
-    0
-  );
+  
   const totalTransactions = filteredPayments.length;
   const pendingCount = filteredPayments.filter((p) => p.status === 'Pending')
     .length;
   const approvedCount = filteredPayments.filter(
     (p) => p.status === 'Approved'
   ).length;
-  const rejectedCount = filteredPayments.filter(
-    (p) => p.status === 'Rejected'
-  ).length;
+  
 
   return (
     <div className="categories-brands-container">

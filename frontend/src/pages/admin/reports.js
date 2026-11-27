@@ -1,25 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import PageLoader, { TableDataLoader, InlineDataLoader, MiniLoader } from '../../components/PageLoader';
+import PageLoader from '../../components/PageLoader';
+
+
+
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import {
-  FaChartLine,
-  FaBox,
-  FaMoneyBillAlt,
-  FaUsers,
-  FaShoppingCart,
-  FaBars,
-  FaSignOutAlt,
-  FaCog,
-  FaUser,
-  FaEnvelope,
-  FaTags,
-  FaCalendarAlt,
-  FaBell,
-  FaChartBar,
-  FaFileInvoice,
-  FaFileDownload
-} from 'react-icons/fa';
+import { FaChartLine, FaBox, FaMoneyBillAlt, FaUsers, FaShoppingCart, FaBars, FaSignOutAlt, FaCog, FaUser, FaEnvelope, FaTags, FaCalendarAlt, FaBell, FaChartBar } from 'react-icons/fa';
+
+
 import './dashboard.css';
 import './reports.css';
 import logo from '../../images/logo.png';
