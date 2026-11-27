@@ -46,6 +46,10 @@ const ManagerSpareparts = React.lazy(() => import('./pages/manager/spareparts'))
 const ManagerGenerateSales = React.lazy(() => import('./pages/manager/generateSales'));
 const ManagerCustomersInfo = React.lazy(() => import('./pages/manager/customersInfo'));
 const ManagerMessages = React.lazy(() => import('./pages/manager/messages'));
+const Maintenance = React.lazy(() => import('./pages/maintenance'));
+
+// Set to true to show the maintenance page on every route.
+const maintenanceMode = false;
 
 // Applies the current section's theme when route changes so admin/sales/finance/manager each keep their own theme
 function ThemeApplicator() {
@@ -99,8 +103,13 @@ function App() {
       <AutoLogoutWatcher />
       <Suspense fallback={<PageLoader message="Loading..." />}>
         <Routes>
+          {maintenanceMode ? (
+            <Route path="*" element={<Maintenance />} />
+          ) : (
+          <>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
+          <Route path="/maintenance" element={<Maintenance />} />
           <Route path="/login" element={<Login />} />
 
           {/* Admin Routes */}
@@ -150,8 +159,9 @@ function App() {
           <Route path="/manager/spareparts" element={<ManagerSpareparts />} />
           <Route path="/manager/customers-info" element={<ManagerCustomersInfo />} />
 
-          {/* Redirect unknown routes to home */}
           <Route path="*" element={<Navigate to="/" replace />} />
+          </>
+          )}
         </Routes>
       </Suspense>
     </BrowserRouter>

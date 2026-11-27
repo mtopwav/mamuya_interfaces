@@ -1,0 +1,379 @@
+.maintenance {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  color: #333333;
+}
+
+.maintenance-header {
+  background: linear-gradient(135deg, #1a3a5f 0%, #152d47 100%);
+  padding: 20px 40px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.maintenance-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.maintenance-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.maintenance-brand {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.maintenance-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.maintenance-crew {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.maintenance-character {
+  position: relative;
+  width: 168px;
+  height: 190px;
+}
+
+.maintenance-character-partner {
+  transform: scaleX(-1);
+}
+
+.maintenance-character-partner .maintenance-torso,
+.maintenance-character-partner .maintenance-cap,
+.maintenance-character-partner .maintenance-cap-brim,
+.maintenance-character-partner .maintenance-leg {
+  fill: #c46b2a;
+}
+
+.maintenance-character-partner .maintenance-pocket {
+  fill: #1a3a5f;
+}
+
+.maintenance-character-partner .maintenance-figure,
+.maintenance-character-partner .maintenance-gear-float,
+.maintenance-character-partner .maintenance-gear,
+.maintenance-character-partner .maintenance-shadow,
+.maintenance-character-partner .maintenance-body,
+.maintenance-character-partner .maintenance-leg-left,
+.maintenance-character-partner .maintenance-leg-right,
+.maintenance-character-partner .maintenance-head-group,
+.maintenance-character-partner .maintenance-gaze,
+.maintenance-character-partner .maintenance-eye,
+.maintenance-character-partner .maintenance-arm-front,
+.maintenance-character-partner .maintenance-arm-back,
+.maintenance-character-partner .maintenance-computer-line {
+  animation-delay: 0.32s;
+}
+
+.maintenance-gear,
+.maintenance-figure {
+  overflow: visible;
+}
+
+.maintenance-gear-float {
+  position: absolute;
+  top: 8px;
+  right: -6px;
+  width: 64px;
+  height: 64px;
+  animation: maintenance-float 1.6s ease-in-out infinite;
+}
+
+.maintenance-gear {
+  width: 64px;
+  height: 64px;
+  fill: #f4a261;
+  transform-origin: center;
+  animation: maintenance-spin 1.8s linear infinite;
+}
+
+.maintenance-gear-hole {
+  fill: #f5f7fa;
+}
+
+.maintenance-shadow-svg,
+.maintenance-figure {
+  position: absolute;
+  width: 140px;
+  height: 180px;
+  left: 8px;
+  bottom: 0;
+}
+
+.maintenance-figure {
+  transform-origin: 50% 92%;
+  animation: maintenance-bob 1.15s ease-in-out infinite;
+}
+
+.maintenance-shadow {
+  fill: rgba(26, 58, 95, 0.16);
+  transform-origin: center;
+  animation: maintenance-shadow 2.2s ease-in-out infinite;
+}
+
+.maintenance-torso,
+.maintenance-cap,
+.maintenance-cap-brim,
+.maintenance-leg {
+  fill: #1a3a5f;
+}
+
+.maintenance-body {
+  transform-box: view-box;
+  transform-origin: 70px 136px;
+  animation: maintenance-lean 1.15s ease-in-out infinite;
+}
+
+.maintenance-leg {
+  transform-box: view-box;
+}
+
+.maintenance-leg-left {
+  transform-origin: 59px 134px;
+  animation: maintenance-step 0.58s ease-in-out infinite;
+}
+
+.maintenance-leg-right {
+  transform-origin: 81px 134px;
+  animation: maintenance-step 0.58s ease-in-out infinite reverse;
+}
+
+.maintenance-head-group {
+  transform-box: view-box;
+  transform-origin: 70px 76px;
+  animation: maintenance-nod 1.15s ease-in-out infinite;
+}
+
+.maintenance-gaze {
+  transform-box: view-box;
+  transform-origin: 70px 54px;
+  animation: maintenance-look 1.8s ease-in-out infinite;
+}
+
+.maintenance-pocket {
+  fill: #f4a261;
+}
+
+.maintenance-head {
+  fill: #f3c7a1;
+}
+
+.maintenance-eye {
+  fill: #1a3a5f;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: maintenance-blink 3.6s infinite;
+}
+
+.maintenance-smile {
+  fill: none;
+  stroke: #1a3a5f;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.maintenance-arm {
+  fill: #f3c7a1;
+  transform-box: view-box;
+}
+
+.maintenance-arm-front {
+  transform-origin: 96px 90px;
+  animation: maintenance-type 0.8s ease-in-out infinite;
+}
+
+.maintenance-arm-back {
+  transform-origin: 44px 86px;
+  animation: maintenance-swing 0.8s ease-in-out infinite reverse;
+}
+
+.maintenance-computer-base {
+  fill: #d9dee5;
+}
+
+.maintenance-computer-screen {
+  fill: #16324f;
+}
+
+.maintenance-computer-line {
+  fill: #7dcea0;
+}
+
+.maintenance-computer-line-a {
+  animation: maintenance-code 1.2s steps(1) infinite;
+}
+
+.maintenance-computer-line-b {
+  animation: maintenance-code 1.2s steps(1) infinite 0.2s;
+}
+
+.maintenance-computer-line-c {
+  animation: maintenance-code 1.2s steps(1) infinite 0.45s;
+}
+
+@keyframes maintenance-bob {
+  0%,
+  100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-16px) rotate(5deg); }
+}
+
+@keyframes maintenance-shadow {
+  0%,
+  100% { transform: scaleX(1); opacity: 0.95; }
+  50% { transform: scaleX(0.62); opacity: 0.3; }
+}
+
+@keyframes maintenance-swing {
+  0%,
+  100% { transform: rotate(-18deg); }
+  50% { transform: rotate(16deg); }
+}
+
+@keyframes maintenance-type {
+  0%,
+  100% { transform: rotate(-8deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes maintenance-code {
+  0%,
+  45% { opacity: 1; }
+  55%,
+  100% { opacity: 0.2; }
+}
+
+@keyframes maintenance-step {
+  0%,
+  100% { transform: rotate(18deg); }
+  50% { transform: rotate(-20deg); }
+}
+
+@keyframes maintenance-nod {
+  0%,
+  100% { transform: rotate(-10deg); }
+  50% { transform: rotate(12deg) translateY(2px); }
+}
+
+@keyframes maintenance-lean {
+  0%,
+  100% { transform: rotate(-6deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes maintenance-look {
+  0%,
+  100% { transform: translateX(0); }
+  35% { transform: translateX(3px); }
+  70% { transform: translateX(-3px); }
+}
+
+@keyframes maintenance-float {
+  0%,
+  100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes maintenance-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes maintenance-blink {
+  0%,
+  18%,
+  48%,
+  100% { transform: scaleY(1); }
+  22%,
+  26%,
+  52%,
+  56% { transform: scaleY(0.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maintenance-gear,
+  .maintenance-gear-float,
+  .maintenance-figure,
+  .maintenance-shadow,
+  .maintenance-eye,
+  .maintenance-arm-front,
+  .maintenance-arm-back,
+  .maintenance-computer-line,
+  .maintenance-leg-left,
+  .maintenance-leg-right,
+  .maintenance-head-group,
+  .maintenance-body,
+  .maintenance-gaze {
+    animation: none;
+  }
+}
+
+.maintenance-label {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff3e0;
+  color: #9a5b12;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.maintenance-title {
+  max-width: 640px;
+  margin: 20px 0 0;
+  font-size: 2.4rem;
+  line-height: 1.2;
+  color: #1a3a5f;
+}
+
+.maintenance-text {
+  max-width: 520px;
+  margin: 16px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #666666;
+}
+
+@media (max-width: 600px) {
+  .maintenance-crew {
+    transform: scale(0.78);
+    margin-bottom: -12px;
+  }
+
+  .maintenance-header {
+    padding: 16px 20px;
+  }
+
+  .maintenance-brand {
+    font-size: 1.1rem;
+  }
+
+  .maintenance-title {
+    font-size: 1.7rem;
+  }
+}
