@@ -733,7 +733,7 @@ function ManagerSpareparts() {
             </div>
           </div>
 
-          <section className="manager-transactions-table-section manager-spareparts-section">
+          <section className="manager-spareparts-section">
             <div className="manager-spareparts-section-header">
               <h3 className="manager-section-title">{t.inventory}</h3>
               <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
@@ -747,19 +747,32 @@ function ManagerSpareparts() {
             </div>
             <div className="table-container">
               <table className="payments-table manager-spareparts-table">
+                <colgroup>
+                  <col className="manager-col-actions" />
+                  <col className="manager-col-serial" />
+                  <col className="manager-col-name" />
+                  <col className="manager-col-code" />
+                  <col className="manager-col-category" />
+                  <col className="manager-col-brand" />
+                  <col className="manager-col-qty" />
+                  <col className="manager-col-qty" />
+                  <col className="manager-col-qty" />
+                  <col className="manager-col-money" />
+                  <col className="manager-col-money" />
+                </colgroup>
                 <thead>
                   <tr>
                     <th className="manager-col-actions">Actions</th>
                     <th className="manager-col-serial">S.No</th>
-                    <th>Part Name</th>
-                    <th>Part Number</th>
-                    <th>Category</th>
-                    <th>Brand</th>
-                    <th>Quantity Added</th>
-                    <th>Quantity</th>
-                    <th>Soldout Quantity</th>
-                    <th>Wholesale Price (TZS)</th>
-                    <th>Retail Price (TZS)</th>
+                    <th className="manager-col-name">Part Name</th>
+                    <th className="manager-col-code">Part Number</th>
+                    <th className="manager-col-category">Category</th>
+                    <th className="manager-col-brand">Brand</th>
+                    <th className="manager-col-qty">Quantity Added</th>
+                    <th className="manager-col-qty">Quantity</th>
+                    <th className="manager-col-qty">Soldout Quantity</th>
+                    <th className="manager-col-money">Wholesale Price (TZS)</th>
+                    <th className="manager-col-money">Retail Price (TZS)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -796,17 +809,17 @@ function ManagerSpareparts() {
                             </div>
                           </td>
                           <td className="manager-col-serial">{index + 1}</td>
-                          <td>{capitalizeName(p.part_name)}</td>
-                          <td>{(p.part_number || '—').toUpperCase()}</td>
-                          <td>{capitalizeName(p.category_name) || '—'}</td>
-                          <td>{(p.brand_name || '—').toUpperCase()}</td>
-                          <td className="manager-quantity-added-value">{Number(p.quantity_added) || 0}</td>
-                          <td>
+                          <td className="manager-col-name">{capitalizeName(p.part_name)}</td>
+                          <td className="manager-col-code">{(p.part_number || '—').toUpperCase()}</td>
+                          <td className="manager-col-category">{capitalizeName(p.category_name) || '—'}</td>
+                          <td className="manager-col-brand">{(p.brand_name || '—').toUpperCase()}</td>
+                          <td className="manager-col-qty manager-quantity-added-value">{Number(p.quantity_added) || 0}</td>
+                          <td className="manager-col-qty">
                             <span className={qtyClass}>{qty}</span>
                           </td>
-                          <td>{Number(p.soldout_quantity) || 0}</td>
-                          <td>{formatPrice(p.wholesale_price)}</td>
-                          <td>{formatPrice(p.retail_price)}</td>
+                          <td className="manager-col-qty">{Number(p.soldout_quantity) || 0}</td>
+                          <td className="manager-col-money">{formatPrice(p.wholesale_price)}</td>
+                          <td className="manager-col-money">{formatPrice(p.retail_price)}</td>
                         </tr>
                       );
                     })

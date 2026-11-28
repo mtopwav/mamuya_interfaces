@@ -47,15 +47,77 @@
   transform: translateY(-1px);
 }
 
+.manager-spareparts-section {
+  margin-top: 24px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme .manager-spareparts-section {
+  background: var(--bg-secondary, #2d2d2d);
+  border-color: var(--border-color, #404040);
+}
+
+.manager-spareparts-section .table-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.manager-spareparts-section .manager-spareparts-table.payments-table {
+  width: 100%;
+  min-width: 1180px;
+  table-layout: fixed;
+}
+
+.manager-spareparts-table col.manager-col-actions { width: 118px; }
+.manager-spareparts-table col.manager-col-serial { width: 68px; }
+.manager-spareparts-table col.manager-col-name { width: 18%; }
+.manager-spareparts-table col.manager-col-code { width: 12%; }
+.manager-spareparts-table col.manager-col-category { width: 12%; }
+.manager-spareparts-table col.manager-col-brand { width: 11%; }
+.manager-spareparts-table col.manager-col-qty { width: 11%; }
+.manager-spareparts-table col.manager-col-money { width: 12%; }
+
 .manager-spareparts-table th,
 .manager-spareparts-table td {
+  vertical-align: middle;
+}
+
+.manager-spareparts-table th {
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.manager-spareparts-table td {
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.manager-spareparts-table .manager-col-name,
+.manager-spareparts-table .manager-col-code,
+.manager-spareparts-table .manager-col-category,
+.manager-spareparts-table .manager-col-brand {
+  text-align: left;
+}
+
+.manager-spareparts-table .manager-col-qty,
+.manager-spareparts-table .manager-col-money {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .manager-spareparts-table .manager-col-actions {
-  width: 1%;
-  min-width: 42px;
+  width: 118px;
   text-align: center;
+  overflow: visible;
 }
 
 .manager-spareparts-table .manager-col-actions .action-buttons {
@@ -69,8 +131,7 @@
 }
 
 .manager-spareparts-table .manager-col-serial {
-  width: 1%;
-  min-width: 50px;
+  width: 68px;
   text-align: center;
 }
 
