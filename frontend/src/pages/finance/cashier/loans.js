@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import StyledSelect from '../../../components/StyledSelect';
+import StyledDateInput from '../../../components/StyledDateInput';
 import PageLoader from '../../../components/PageLoader';
 
 
@@ -27,6 +29,7 @@ import {
 } from 'react-icons/fa';
 import '../../sales/payments.css';
 import '../../manager/loans.css';
+import './cashierModals.css';
 import logo from '../../../images/logo.png';
 import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
@@ -946,19 +949,18 @@ function CashierLoans() {
           <div className="action-bar">
             <div className="search-box"><FaSearch className="search-icon" /><input type="text" placeholder={t.searchPlaceholderLoans || 'Search loans...'} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="search-input" /></div>
             <div className="filter-box manager-time-filter-group">
-              <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="status-filter">
+              <StyledSelect value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="status-filter">
                 <option value="all">{t.allTime || 'All time'}</option>
                 <option value="today">{t.today || 'Today'}</option>
                 <option value="week">{t.last7Days || 'Last 7 days'}</option>
                 <option value="month">{t.last30Days || 'Last 30 days'}</option>
                 <option value="custom">{t.customRange || 'Custom range'}</option>
-              </select>
+              </StyledSelect>
               {timeFilter === 'custom' && (
                 <div className="manager-date-range-inputs" aria-label="Date range">
                   <label className="manager-date-range-label">
                     <span>{t.fromDate || 'From'}</span>
-                    <input
-                      type="date"
+                    <StyledDateInput
                       value={customDateFrom}
                       max={customDateTo || undefined}
                       onChange={(e) => setCustomDateFrom(e.target.value)}
@@ -967,8 +969,7 @@ function CashierLoans() {
                   </label>
                   <label className="manager-date-range-label">
                     <span>{t.toDate || 'To'}</span>
-                    <input
-                      type="date"
+                    <StyledDateInput
                       value={customDateTo}
                       min={customDateFrom || undefined}
                       onChange={(e) => setCustomDateTo(e.target.value)}
@@ -1151,14 +1152,23 @@ function CashierLoans() {
 
       {showViewModal && selectedPayment && (
         <div className="modal-overlay" onClick={() => setShowViewModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <h3>{t.transactionDetails || 'Loan Details'}</h3>
-            <p><strong>{t.customer}:</strong> {capitalizeName(selectedPayment.customer_name)}</p>
-            <p><strong>{t.phone || 'Phone'}:</strong> {selectedPayment.customer_phone || '—'}</p>
-            <p><strong>{t.totalAmount || 'Total Amount'}:</strong> TZS {formatPrice((Number(selectedPayment.total_amount) || 0) - (Number(selectedPayment.discount_amount) || 0))}</p>
-            <p><strong>{t.amountReceived}:</strong> TZS {formatPrice(selectedPayment.amount_received || 0)}</p>
-            <p><strong>{t.amountRemain || 'Amount Remain'}:</strong> TZS {formatPrice(getAmountRemain(selectedPayment))}</p>
-            <div style={{ marginTop: 12 }}><button className="action-btn" onClick={() => setShowViewModal(false)}>{t.close || 'Close'}</button></div>
+          <div className="modal-content cashier-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>{t.transactionDetails || 'Loan Details'}</h2>
+              <button type="button" className="close-btn" onClick={() => setShowViewModal(false)} aria-label="Close">×</button>
+            </div>
+            <div className="cashier-modal-body">
+              <div className="cashier-detail-list">
+                <p><strong>{t.customer}:</strong> {capitalizeName(selectedPayment.customer_name)}</p>
+                <p><strong>{t.phone || 'Phone'}:</strong> {selectedPayment.customer_phone || '—'}</p>
+                <p><strong>{t.totalAmount || 'Total Amount'}:</strong> TZS {formatPrice((Number(selectedPayment.total_amount) || 0) - (Number(selectedPayment.discount_amount) || 0))}</p>
+                <p><strong>{t.amountReceived}:</strong> TZS {formatPrice(selectedPayment.amount_received || 0)}</p>
+                <p><strong>{t.amountRemain || 'Amount Remain'}:</strong> TZS {formatPrice(getAmountRemain(selectedPayment))}</p>
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button type="button" className="cancel-btn" onClick={() => setShowViewModal(false)}>{t.close || 'Close'}</button>
+            </div>
           </div>
         </div>
       )}
@@ -1170,7 +1180,7 @@ function CashierLoans() {
             if (!editSaving) setShowEditModal(false);
           }}
         >
-          <div className="modal-content view-modal loan-edit-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content view-modal loan-edit-modal cashier-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h2>{t.edit} Loan</h2>
               <button
@@ -1224,7 +1234,7 @@ function CashierLoans() {
                 <div className="view-item">
                   <label>{t.sparePart || 'Spareparts'}</label>
                   <div className="view-value">
-                    <select
+                    <StyledSelect
                       value={sparepartIdInput}
                       onChange={(e) => setSparepartIdInput(e.target.value)}
                       className="loan-edit-input"
@@ -1242,7 +1252,7 @@ function CashierLoans() {
                           {capitalizeName(sp.part_name || '—')} ({String(sp.part_number || '').toUpperCase()})
                         </option>
                       ))}
-                    </select>
+                    </StyledSelect>
                   </div>
                 </div>
                 <div className="view-item">
@@ -1269,7 +1279,7 @@ function CashierLoans() {
                 <div className="view-item">
                   <label><FaCreditCard /> {t.paymentMethod || 'Payment Method'}</label>
                   <div className="view-value">
-                    <select
+                    <StyledSelect
                       value={paymentMethodInput}
                       onChange={(e) => setPaymentMethodInput(e.target.value)}
                       className="loan-edit-input"
@@ -1282,7 +1292,7 @@ function CashierLoans() {
                       <option value="Bank Transfer">Bank Transfer</option>
                       <option value="Credit Card">Credit Card</option>
                       <option value="Mixed">Mixed</option>
-                    </select>
+                    </StyledSelect>
                   </div>
                 </div>
                 <div className="view-item">

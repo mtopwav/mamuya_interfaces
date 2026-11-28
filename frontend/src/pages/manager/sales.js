@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import StyledSelect from '../../components/StyledSelect';
 import PageLoader, { TableDataLoader } from '../../components/PageLoader';
 
 import { useNavigate, Link, useLocation } from 'react-router-dom';
@@ -335,20 +336,20 @@ function ManagerSales() {
               />
             </div>
             <div className="filter-box">
-              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="status-filter">
+              <StyledSelect value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="status-filter">
                 <option value="All">{t.allStatus}</option>
                 <option value="Pending">{t.pending}</option>
                 <option value="Approved">{t.approved}</option>
                 <option value="Rejected">{t.rejected}</option>
-              </select>
+              </StyledSelect>
             </div>
             <div className="filter-box">
-              <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="status-filter">
+              <StyledSelect value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="status-filter">
                 <option value="all">{t.allTime}</option>
                 <option value="today">{t.today}</option>
                 <option value="week">{t.last7Days}</option>
                 <option value="month">{t.last30Days}</option>
-              </select>
+              </StyledSelect>
             </div>
           </div>
 

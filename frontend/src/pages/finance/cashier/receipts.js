@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import StyledSelect from '../../../components/StyledSelect';
 import PageLoader from '../../../components/PageLoader';
 
 
@@ -27,6 +28,7 @@ import {
 } from 'react-icons/fa';
 import '../../sales/payments.css';
 import './receipts.css';
+import './cashierModals.css';
 import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
 import logo from '../../../images/logo.png';
@@ -607,7 +609,7 @@ function CashierReceipts() {
               />
             </div>
             <div className="filter-box">
-              <select
+              <StyledSelect
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
                 className="status-filter"
@@ -616,7 +618,7 @@ function CashierReceipts() {
                 <option value="Day">{t.todayFilter}</option>
                 <option value="Week">{t.last7Days}</option>
                 <option value="Month">{t.thisMonth}</option>
-              </select>
+              </StyledSelect>
             </div>
           </div>
 
@@ -796,7 +798,7 @@ function CashierReceipts() {
       {/* View Payment Modal */}
       {showViewModal && selectedPayment && (
         <div className="modal-overlay" onClick={() => setShowViewModal(false)}>
-          <div className="modal-content view-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content view-modal cashier-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h2>{t.paymentDetails}</h2>
               <button className="close-btn" onClick={() => setShowViewModal(false)}>×</button>
@@ -904,7 +906,7 @@ function CashierReceipts() {
             if (!editSaving) setShowEditModal(false);
           }}
         >
-          <div className="modal-content view-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content view-modal cashier-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h2>Edit Amount Received</h2>
               <button
@@ -984,7 +986,7 @@ function CashierReceipts() {
                 </div>
                 <div className="view-item">
                   <label>{t.paymentMethod}</label>
-                  <select
+                  <StyledSelect
                     value={editPaymentMethod}
                     onChange={(e) => setEditPaymentMethod(e.target.value)}
                     style={{
@@ -1005,7 +1007,7 @@ function CashierReceipts() {
                     <option value="Airtel Money">Airtel Money</option>
                     <option value="Bank Transfer">Bank Transfer</option>
                     <option value="Credit Card">Credit Card</option>
-                  </select>
+                  </StyledSelect>
                 </div>
                 <div className="view-item">
                   <label>{t.amountReceived}</label>

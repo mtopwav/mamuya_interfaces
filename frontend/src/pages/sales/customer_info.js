@@ -655,15 +655,19 @@ function CustomerInfo() {
       {/* Add Customer Modal */}
       {showAddModal && (
         <div className="modal-overlay" onClick={() => setShowAddModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content customer-add-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>{t.addCustomer}</h2>
-              <button className="close-btn" onClick={() => setShowAddModal(false)}>×</button>
+              <div>
+                <p className="customer-add-kicker">{t.customer || 'Customer'}</p>
+                <h2>{t.addCustomer}</h2>
+              </div>
+              <button type="button" className="close-btn" onClick={() => setShowAddModal(false)} aria-label="Close">×</button>
             </div>
             <form onSubmit={handleAddCustomer} className="customer-form">
               <div className="form-group">
-                <label>{t.fullName} *</label>
+                <label htmlFor="add-customer-name">{t.fullName} *</label>
                 <input
+                  id="add-customer-name"
                   type="text"
                   required
                   value={formData.name}
@@ -673,26 +677,27 @@ function CustomerInfo() {
                 />
               </div>
               <div className="form-group">
-                <label>{t.phone} *</label>
-                <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #ddd', borderRadius: '5px', overflow: 'hidden' }}>
-                  <span style={{ padding: '12px 15px', background: '#f8f9fa', borderRight: '1px solid #ddd', color: '#2c3e50', fontWeight: '500', whiteSpace: 'nowrap' }}>+255</span>
+                <label htmlFor="add-customer-phone">{t.phone} *</label>
+                <div className="phone-input-wrapper">
+                  <span className="phone-prefix">+255</span>
                   <input
+                    id="add-customer-phone"
                     type="tel"
                     required
                     maxLength={9}
                     value={formData.phone.startsWith('+255') ? formData.phone.substring(4) : formData.phone}
                     onChange={(e) => {
-                      const value = e.target.value.replace(/\D/g, '').slice(0, 9); // Remove non-digits and limit to 9 digits
+                      const value = e.target.value.replace(/\D/g, '').slice(0, 9);
                       setFormData({ ...formData, phone: '+255' + value });
                     }}
                     placeholder="712345678"
-                    style={{ flex: 1, border: 'none', padding: '12px 15px', outline: 'none' }}
                   />
                 </div>
               </div>
               <div className="form-group">
-                <label>{t.address} *</label>
+                <label htmlFor="add-customer-address">{t.address} *</label>
                 <input
+                  id="add-customer-address"
                   type="text"
                   required
                   value={formData.address}

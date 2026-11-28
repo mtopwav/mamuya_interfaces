@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import StyledDateInput from '../../components/StyledDateInput';
 import PageLoader from '../../components/PageLoader';
 
 
@@ -403,8 +404,7 @@ function AdminReports() {
             </div>
             <div className="reports-filter-group">
               <label className="reports-filter-label">From</label>
-              <input
-                type="date"
+              <StyledDateInput
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
                 className="status-filter"
@@ -412,8 +412,7 @@ function AdminReports() {
             </div>
             <div className="reports-filter-group">
               <label className="reports-filter-label">To</label>
-              <input
-                type="date"
+              <StyledDateInput
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
                 className="status-filter"

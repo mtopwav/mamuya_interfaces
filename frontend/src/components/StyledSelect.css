@@ -1,0 +1,165 @@
+.styled-select {
+  position: relative;
+  display: inline-block;
+  min-width: 150px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.filter-box .styled-select,
+.form-group .styled-select,
+.view-value .styled-select,
+.bulk-sms-field .styled-select,
+.settings-form .styled-select {
+  display: block;
+  width: 100%;
+}
+
+.styled-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 150px;
+  box-sizing: border-box;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.styled-select__trigger:not(.status-filter):not(.filter-select):not(.loan-edit-input):not(.period-filter-select):not(.reports-period-select) {
+  padding: 12px 14px;
+  border: 1px solid #d5deea;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a3a5f;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.styled-select__trigger:focus {
+  outline: none;
+}
+
+.styled-select__trigger:not(.status-filter):not(.filter-select):not(.loan-edit-input):not(.period-filter-select):not(.reports-period-select):focus,
+.styled-select.is-open .styled-select__trigger:not(.filter-select) {
+  border-color: #1a3a5f;
+  box-shadow: 0 0 0 3px rgba(26, 58, 95, 0.12);
+}
+
+.styled-select__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.styled-select__chevron {
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.styled-select.is-open .styled-select__chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.styled-select.is-disabled .styled-select__trigger {
+  cursor: not-allowed;
+  background: #f5f5f5;
+  color: #6b7c90;
+}
+
+.styled-select__menu {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e6edf5;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(26, 58, 95, 0.16);
+  max-height: 240px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.styled-select__menu li {
+  margin: 0;
+}
+
+.styled-select__option {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #1a3a5f;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.styled-select__option:hover:not(:disabled) {
+  background: #eef3f8;
+}
+
+.styled-select__option.is-selected {
+  background: #1a3a5f;
+  color: #fff;
+}
+
+.styled-select__option:disabled {
+  color: #9aa8b8;
+  cursor: not-allowed;
+}
+
+.styled-select__required {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.dark-theme .styled-select__trigger:not(.status-filter):not(.filter-select):not(.loan-edit-input):not(.period-filter-select):not(.reports-period-select) {
+  background: #1f1f1f;
+  color: #e8eef5;
+  border-color: #404040;
+}
+
+.dark-theme .styled-select.is-disabled .styled-select__trigger {
+  background: #1a1a1a;
+  color: #8b97a6;
+}
+
+.dark-theme .styled-select__menu {
+  background: #2d2d2d;
+  border-color: #404040;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.dark-theme .styled-select__option {
+  color: #e8eef5;
+}
+
+.dark-theme .styled-select__option:hover:not(:disabled) {
+  background: #243044;
+}
+
+.dark-theme .styled-select__option.is-selected {
+  background: #f4a261;
+  color: #1a3a5f;
+}

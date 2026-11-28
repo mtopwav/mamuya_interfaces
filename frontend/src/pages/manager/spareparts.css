@@ -301,8 +301,44 @@
 
 /* Add spare form – scrollable */
 .manager-add-spare-modal {
-  max-width: 520px;
+  max-width: 560px;
   max-height: 90vh;
+  border: 1px solid rgba(26, 58, 95, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(26, 58, 95, 0.18);
+}
+
+.manager-add-spare-modal .manager-modal-header {
+  background: linear-gradient(135deg, #1a3a5f 0%, #244e7a 100%);
+  border-bottom: none;
+  padding: 20px 22px;
+}
+
+.manager-add-kicker {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.manager-add-spare-modal .manager-modal-header h3 {
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.manager-add-spare-modal .manager-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.manager-add-spare-modal .manager-modal-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .manager-add-spare-form .manager-modal-header {
@@ -315,6 +351,15 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
+}
+
+.manager-add-spare-modal .manager-form-body {
+  padding: 22px;
+  background: #f6f8fb;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 .manager-form-body {
@@ -370,9 +415,81 @@
   box-sizing: border-box;
 }
 
+.manager-add-spare-modal .manager-form-group label {
+  color: #1a3a5f;
+  font-weight: 700;
+}
+
+.manager-add-spare-modal .manager-form-group .styled-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
 .manager-form-input:focus {
   outline: none;
   border-color: #1a3a5f;
+}
+
+.manager-add-spare-modal .manager-form-input,
+.manager-add-spare-modal .styled-select__trigger.manager-form-input {
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+}
+
+.manager-add-spare-modal .manager-form-input:focus,
+.manager-add-spare-modal .styled-select.is-open .styled-select__trigger.manager-form-input {
+  border-color: #1a3a5f;
+  box-shadow: 0 0 0 3px rgba(26, 58, 95, 0.12);
+}
+
+.manager-add-spare-modal .manager-form-input.is-readonly,
+.manager-add-spare-modal .manager-form-input[readonly] {
+  background: #eef3f8;
+  color: #4b5b6e;
+  cursor: not-allowed;
+}
+
+.manager-edit-stock {
+  margin-bottom: 18px;
+  padding: 14px 14px 4px;
+  border: 1px solid #f0c48a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff8f1 0%, #fff 100%);
+}
+
+.manager-field-hint {
+  display: block;
+  margin-top: 6px;
+  color: #6b7c90;
+  font-size: 0.82rem;
+}
+
+.manager-add-spare-modal .manager-modal-footer {
+  background: #f6f8fb;
+  border-top: none;
+  padding: 4px 22px 20px;
+}
+
+.manager-add-spare-modal .manager-modal-btn {
+  border-radius: 12px;
+}
+
+.manager-add-spare-modal .manager-modal-btn.secondary {
+  color: #1a3a5f;
+  border-color: #d5deea;
+}
+
+.manager-add-spare-modal .manager-modal-btn.secondary:hover {
+  background: #eef3f8;
+  border-color: #1a3a5f;
+}
+
+.manager-add-spare-modal .manager-modal-btn.primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .manager-add-spare-form .manager-modal-footer {
@@ -506,6 +623,53 @@
   color: var(--text-primary);
   border: 1px solid var(--border-color);
   cursor: not-allowed;
+}
+
+.dark-theme .manager-add-spare-modal {
+  background: #2d2d2d;
+  border-color: #404040;
+}
+
+.dark-theme .manager-add-spare-modal .manager-modal-header {
+  background: linear-gradient(135deg, #1a3a5f 0%, #244e7a 100%);
+  border-bottom: none;
+}
+
+.dark-theme .manager-add-spare-modal .manager-modal-header h3,
+.dark-theme .manager-add-spare-modal .manager-modal-close {
+  color: #fff;
+}
+
+.dark-theme .manager-add-spare-modal .manager-form-body,
+.dark-theme .manager-add-spare-modal .manager-modal-footer {
+  background: #1f1f1f;
+  border-top: none;
+}
+
+.dark-theme .manager-add-spare-modal .manager-form-group label,
+.dark-theme .manager-field-hint {
+  color: #e8eef5;
+}
+
+.dark-theme .manager-add-spare-modal .manager-form-input,
+.dark-theme .manager-add-spare-modal .styled-select__trigger.manager-form-input,
+.dark-theme .manager-add-spare-modal .manager-form-input.is-readonly,
+.dark-theme .manager-add-spare-modal .manager-form-input[readonly] {
+  background: #2d2d2d;
+  color: #e8eef5;
+  border-color: #404040;
+}
+
+.dark-theme .manager-add-spare-modal .manager-edit-stock,
+.dark-theme .manager-add-spare-modal.is-editing .manager-edit-stock {
+  background: #2d2d2d;
+  border-color: #f4a261;
+}
+
+.dark-theme .manager-add-spare-modal .manager-modal-btn.secondary {
+  background: #2d2d2d;
+  color: #e8eef5;
+  border-color: #404040;
 }
 
 @media (max-width: 900px) {

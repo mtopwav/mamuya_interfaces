@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import StyledSelect from '../../../components/StyledSelect';
 import PageLoader from '../../../components/PageLoader';
 
 
@@ -8,6 +9,7 @@ import Swal from 'sweetalert2';
 import { FaChartLine, FaBars, FaSignOutAlt, FaUser, FaSearch, FaCreditCard, FaFileInvoice, FaChartBar, FaCheckCircle, FaTimesCircle, FaClock, FaUsers, FaBox, FaEye, FaCalendarAlt, FaEdit, FaPrint } from 'react-icons/fa';
 
 import '../../sales/payments.css';
+import './cashierModals.css';
 import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
 import logo from '../../../images/logo.png';
@@ -876,7 +878,7 @@ function CashierTransactions() {
               <span>{t.todayFilter || 'Today'}</span>
             </div>
             <div className="filter-box">
-              <select
+              <StyledSelect
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 className="status-filter"
@@ -885,7 +887,7 @@ function CashierTransactions() {
                 <option value="Pending">{t.pending}</option>
                 <option value="Approved">{t.approved}</option>
                 <option value="Rejected">{t.rejected}</option>
-              </select>
+              </StyledSelect>
             </div>
           </div>
 
@@ -1152,7 +1154,7 @@ function CashierTransactions() {
           }}
         >
           <div
-            className="modal-content view-modal"
+            className="modal-content view-modal cashier-modal"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-header">
@@ -1284,7 +1286,7 @@ function CashierTransactions() {
                   <label><FaCreditCard /> {t.paymentMethod || 'Payment Method'}</label>
                   <div className="view-value">
                     {toDbPaymentType(paymentTypeInput) === 'Loan' ? (
-                      <select
+                      <StyledSelect
                         value="Loan"
                         disabled
                         style={{
@@ -1300,9 +1302,9 @@ function CashierTransactions() {
                         }}
                       >
                         <option value="Loan">{t.loan || 'Loan'}</option>
-                      </select>
+                      </StyledSelect>
                     ) : (
-                      <select
+                      <StyledSelect
                         value={paymentMethodInput}
                         onChange={(e) => setPaymentMethodInput(e.target.value)}
                         style={{
@@ -1324,7 +1326,7 @@ function CashierTransactions() {
                         <option value="Airtel Money">Airtel Money</option>
                         <option value="Bank Transfer">Bank Transfer</option>
                         <option value="Credit Card">Credit Card</option>
-                      </select>
+                      </StyledSelect>
                     )}
                   </div>
                 </div>
@@ -1556,7 +1558,7 @@ function CashierTransactions() {
             }
           }}
         >
-          <div className="modal-content view-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content view-modal cashier-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h2>Return Transaction</h2>
               <button
@@ -1660,7 +1662,7 @@ function CashierTransactions() {
           onClick={() => setShowViewModal(false)}
         >
           <div
-            className="modal-content view-modal"
+            className="modal-content view-modal cashier-modal"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-header">

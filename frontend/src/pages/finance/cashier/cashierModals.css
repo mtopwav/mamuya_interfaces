@@ -1,0 +1,188 @@
+.cashier-modal.modal-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  max-height: min(90vh, 760px);
+  border: 1px solid rgba(26, 58, 95, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(26, 58, 95, 0.18);
+  background: #fff;
+}
+
+.cashier-modal .modal-header {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #1a3a5f 0%, #244e7a 100%);
+  border-bottom: none;
+  padding: 20px 22px;
+}
+
+.cashier-modal .modal-header h2,
+.cashier-modal .modal-header h3,
+.cashier-modal > h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.cashier-modal .close-btn {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cashier-modal .close-btn:hover:not(:disabled) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.cashier-modal .view-content,
+.cashier-modal .cashier-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px;
+  background: #f6f8fb;
+  color: #1f2a37;
+}
+
+.cashier-modal .view-item {
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: none;
+}
+
+.cashier-modal .view-item label {
+  color: #1a3a5f;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.92rem;
+}
+
+.cashier-modal .view-value {
+  color: #1f2a37;
+  font-weight: 600;
+}
+
+.cashier-modal input,
+.cashier-modal textarea,
+.cashier-modal .loan-edit-input,
+.cashier-modal .styled-select__trigger {
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2a37;
+}
+
+.cashier-modal .styled-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.cashier-modal input:focus,
+.cashier-modal textarea:focus,
+.cashier-modal .loan-edit-input:focus,
+.cashier-modal .styled-select.is-open .styled-select__trigger {
+  outline: none;
+  border-color: #1a3a5f;
+  box-shadow: 0 0 0 3px rgba(26, 58, 95, 0.12);
+}
+
+.cashier-modal input[readonly],
+.cashier-modal input:disabled,
+.cashier-modal .styled-select.is-disabled .styled-select__trigger {
+  background: #eef3f8;
+  color: #4b5b6e;
+  cursor: default;
+}
+
+.cashier-modal .cashier-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.cashier-modal .cashier-detail-list p {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e6edf5;
+  color: #1f2a37;
+}
+
+.cashier-modal .modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px 18px;
+  background: #f6f8fb;
+  border-top: 1px solid #e6edf5;
+}
+
+.cashier-modal .cancel-btn,
+.cashier-modal .submit-btn,
+.cashier-modal .loan-edit-save-btn,
+.cashier-modal .modal-footer .action-btn {
+  border-radius: 12px;
+}
+
+.cashier-modal .cancel-btn {
+  background: #fff;
+  color: #1a3a5f;
+  border: 1px solid #d5deea;
+}
+
+.cashier-modal .cancel-btn:hover:not(:disabled) {
+  background: #eef3f8;
+}
+
+.dark-theme .cashier-modal.modal-content {
+  background: #2d2d2d;
+  border-color: #404040;
+}
+
+.dark-theme .cashier-modal .modal-header {
+  background: linear-gradient(135deg, #1a3a5f 0%, #244e7a 100%);
+}
+
+.dark-theme .cashier-modal .modal-header h2,
+.dark-theme .cashier-modal .modal-header h3,
+.dark-theme .cashier-modal .close-btn {
+  color: #fff;
+}
+
+.dark-theme .cashier-modal .view-content,
+.dark-theme .cashier-modal .cashier-modal-body,
+.dark-theme .cashier-modal .modal-footer {
+  background: #1f1f1f;
+  color: #e8eef5;
+  border-top-color: #404040;
+}
+
+.dark-theme .cashier-modal .view-item label,
+.dark-theme .cashier-modal .view-value,
+.dark-theme .cashier-modal .cashier-detail-list p {
+  color: #e8eef5;
+}
+
+.dark-theme .cashier-modal input,
+.dark-theme .cashier-modal textarea,
+.dark-theme .cashier-modal .loan-edit-input,
+.dark-theme .cashier-modal .styled-select__trigger,
+.dark-theme .cashier-modal input[readonly],
+.dark-theme .cashier-modal .cashier-detail-list p {
+  background: #2d2d2d;
+  color: #e8eef5;
+  border-color: #404040;
+}
+
+.dark-theme .cashier-modal .cancel-btn {
+  background: #2d2d2d;
+  color: #e8eef5;
+  border-color: #404040;
+}

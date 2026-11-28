@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import StyledSelect from '../../components/StyledSelect';
+import StyledDateInput from '../../components/StyledDateInput';
 import PageLoader from '../../components/PageLoader';
 
 
@@ -2052,27 +2054,26 @@ function ManagerLoans() {
               />
             </div>
             <div className="filter-box">
-              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="status-filter">
+              <StyledSelect value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="status-filter">
                 <option value="All">All Status</option>
                 <option value="Pending">Pending</option>
                 <option value="Approved">Approved</option>
                 <option value="Rejected">Rejected</option>
-              </select>
+              </StyledSelect>
             </div>
             <div className="filter-box manager-time-filter-group">
-              <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="status-filter">
+              <StyledSelect value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="status-filter">
                 <option value="all">{t.allTime}</option>
                 <option value="today">{t.today}</option>
                 <option value="week">{t.last7Days}</option>
                 <option value="month">{t.last30Days}</option>
                 <option value="custom">{t.customRange}</option>
-              </select>
+              </StyledSelect>
               {timeFilter === 'custom' && (
                 <div className="manager-date-range-inputs" aria-label="Date range">
                   <label className="manager-date-range-label">
                     <span>{t.fromDate}</span>
-                    <input
-                      type="date"
+                    <StyledDateInput
                       value={customDateFrom}
                       onChange={(e) => setCustomDateFrom(e.target.value)}
                       className="manager-date-input"
@@ -2080,8 +2081,7 @@ function ManagerLoans() {
                   </label>
                   <label className="manager-date-range-label">
                     <span>{t.toDate}</span>
-                    <input
-                      type="date"
+                    <StyledDateInput
                       value={customDateTo}
                       onChange={(e) => setCustomDateTo(e.target.value)}
                       className="manager-date-input"
@@ -2488,7 +2488,7 @@ function ManagerLoans() {
                 <div className="view-item">
                   <label>{t.paymentId || 'Payment ID'}</label>
                   <div className="view-value">
-                    <select
+                    <StyledSelect
                       value={addLoanPaymentId}
                       onChange={(e) => setAddLoanPaymentId(e.target.value)}
                       className="loan-edit-input"
@@ -2500,7 +2500,7 @@ function ManagerLoans() {
                           #{p.id} - {capitalizeName(p.customer_name || '')} - Remain: TZS {formatPrice(getAmountRemain(p))}
                         </option>
                       ))}
-                    </select>
+                    </StyledSelect>
                   </div>
                 </div>
 
@@ -2695,7 +2695,7 @@ function ManagerLoans() {
                 <div className="view-item">
                   <label>{t.status || 'Status'}</label>
                   <div className="view-value">
-                    <select
+                    <StyledSelect
                       value={addLoanStatus}
                       onChange={(e) => setAddLoanStatus(e.target.value)}
                       className="loan-edit-input"
@@ -2704,7 +2704,7 @@ function ManagerLoans() {
                       <option value="Pending">Pending</option>
                       <option value="Approved">Approved</option>
                       <option value="Rejected">Rejected</option>
-                    </select>
+                    </StyledSelect>
                   </div>
                 </div>
               </div>
@@ -2834,9 +2834,12 @@ function ManagerLoans() {
             if (!editSaving) setShowEditModal(false);
           }}
         >
-          <div className="modal-content view-modal loan-edit-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content view-modal loan-edit-modal loan-update-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>{t.edit} Loan</h2>
+              <div>
+                <p className="loan-update-kicker">Loan</p>
+                <h2>{t.edit} Loan</h2>
+              </div>
               <button
                 type="button"
                 className="close-btn"
@@ -2844,6 +2847,7 @@ function ManagerLoans() {
                   if (!editSaving) setShowEditModal(false);
                 }}
                 disabled={editSaving}
+                aria-label="Close"
               >
                 ×
               </button>
@@ -2858,13 +2862,7 @@ function ManagerLoans() {
                       readOnly
                       title={t.fromCustomerRecord || 'From customer record; edit in Sales/Customers if needed.'}
                       value={capitalizeName(selectedPayment.customer_name || '')}
-                      className="loan-edit-input"
-                      style={{
-                        backgroundColor: 'var(--input-readonly-bg, #f0f2f5)',
-                        textTransform: 'uppercase',
-                        cursor: 'default',
-                        color: 'inherit',
-                      }}
+                      className="loan-edit-input is-readonly is-name"
                     />
                   </div>
                 </div>
@@ -2875,30 +2873,20 @@ function ManagerLoans() {
                       type="text"
                       readOnly
                       title={t.fromCustomerRecord || 'From customer record; edit in Sales/Customers if needed.'}
-                      className="loan-edit-input"
+                      className="loan-edit-input is-readonly"
                       value={selectedPayment.customer_phone || ''}
-                      style={{
-                        backgroundColor: 'var(--input-readonly-bg, #f0f2f5)',
-                        cursor: 'default',
-                        color: 'inherit',
-                      }}
                     />
                   </div>
                 </div>
                 <div className="view-item">
                   <label>{t.sparePart || 'Spareparts'}</label>
                   <div className="view-value">
-                    <select
+                    <StyledSelect
                       value={sparepartIdInput}
                       onChange={(e) => setSparepartIdInput(e.target.value)}
-                      className="loan-edit-input"
+                      className="loan-edit-input is-readonly"
                       disabled
                       aria-readonly="true"
-                      style={{
-                        backgroundColor: 'var(--input-readonly-bg, #f0f2f5)',
-                        cursor: 'default',
-                        color: 'inherit',
-                      }}
                     >
                       <option value="">{t.select || 'Select'}...</option>
                       {sparepartsOptions.map((sp) => (
@@ -2906,7 +2894,7 @@ function ManagerLoans() {
                           {capitalizeName(sp.part_name || '—')} ({String(sp.part_number || '').toUpperCase()})
                         </option>
                       ))}
-                    </select>
+                    </StyledSelect>
                   </div>
                 </div>
                 <div className="view-item">
@@ -2916,24 +2904,19 @@ function ManagerLoans() {
                       type="text"
                       readOnly
                       aria-readonly="true"
-                      className="loan-edit-input"
+                      className="loan-edit-input is-readonly"
                       value={
                         String(selectedPayment.payment_type || '').trim()
                           ? String(selectedPayment.payment_type).trim()
                           : '—'
                       }
-                      style={{
-                        backgroundColor: 'var(--input-readonly-bg, #f0f2f5)',
-                        cursor: 'default',
-                        color: 'inherit',
-                      }}
                     />
                   </div>
                 </div>
                 <div className="view-item">
                   <label><FaCreditCard /> {t.paymentMethod || 'Payment Method'}</label>
                   <div className="view-value">
-                    <select
+                    <StyledSelect
                       value={paymentMethodInput}
                       onChange={(e) => setPaymentMethodInput(e.target.value)}
                       className="loan-edit-input"
@@ -2945,12 +2928,12 @@ function ManagerLoans() {
                       <option value="Airtel Money">Airtel Money</option>
                       <option value="Bank Transfer">Bank Transfer</option>
                       <option value="Credit Card">Credit Card</option>
-                    </select>
+                    </StyledSelect>
                   </div>
                 </div>
                 <div className="view-item">
                   <label>{t.amountReceived || 'Amount Received'} ({t.current || 'Current'})</label>
-                  <div className="view-value" style={{ fontWeight: 700 }}>
+                  <div className="view-value loan-update-amount">
                     TZS {formatPrice(selectedPayment.amount_received || 0)}
                   </div>
                 </div>
@@ -2972,7 +2955,7 @@ function ManagerLoans() {
                 </div>
                 <div className="view-item">
                   <label>Split payment (optional)</label>
-                  <div className="view-value" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                  <div className="loan-update-splits">
                     <input type="text" inputMode="decimal" className="loan-edit-input" placeholder="Cash" value={splitCashInput} onChange={(e) => setSplitCashInput(e.target.value.replace(/[^\d.]/g, ''))} />
                     <input type="text" inputMode="decimal" className="loan-edit-input" placeholder="Bank Transfer" value={splitBankInput} onChange={(e) => setSplitBankInput(e.target.value.replace(/[^\d.]/g, ''))} />
                     <input type="text" inputMode="decimal" className="loan-edit-input" placeholder="Airtel Money" value={splitAirtelInput} onChange={(e) => setSplitAirtelInput(e.target.value.replace(/[^\d.]/g, ''))} />
@@ -2982,7 +2965,7 @@ function ManagerLoans() {
                 </div>
                 <div className="view-item">
                   <label>{t.amountRemain || 'Amount Remain'}</label>
-                  <div className="view-value" style={{ fontWeight: 'bold' }}>
+                  <div className="view-value loan-update-amount">
                     TZS {formatPrice(
                       Math.max(
                         0,

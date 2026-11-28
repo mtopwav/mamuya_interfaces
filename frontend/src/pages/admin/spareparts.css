@@ -730,6 +730,156 @@
   color: var(--text-primary, #333);
 }
 
+.sparepart-edit-modal {
+  max-width: 560px;
+  border: 1px solid rgba(26, 58, 95, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(26, 58, 95, 0.18);
+}
+
+.sparepart-edit-modal .modal-header {
+  background: linear-gradient(135deg, #1a3a5f 0%, #244e7a 100%);
+  border-bottom: none;
+  padding: 20px 22px;
+}
+
+.sparepart-edit-kicker {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sparepart-edit-modal .modal-header h2 {
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.sparepart-edit-modal .close-btn {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sparepart-edit-modal .close-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sparepart-edit-modal .sparepart-form {
+  padding: 22px;
+  background: #f6f8fb;
+}
+
+.sparepart-edit-modal .form-group label {
+  color: #1a3a5f;
+  font-weight: 700;
+}
+
+.sparepart-edit-modal .form-group input,
+.sparepart-edit-modal .styled-select__trigger {
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2a37;
+}
+
+.sparepart-edit-modal .form-group .styled-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.sparepart-edit-modal .form-group input:focus,
+.sparepart-edit-modal .styled-select.is-open .styled-select__trigger {
+  border-color: #1a3a5f;
+  box-shadow: 0 0 0 3px rgba(26, 58, 95, 0.12);
+}
+
+.sparepart-edit-modal .is-readonly,
+.sparepart-edit-modal input[readonly] {
+  background: #eef3f8;
+  color: #4b5b6e;
+  cursor: not-allowed;
+}
+
+.sparepart-edit-stock {
+  margin-bottom: 20px;
+  padding: 14px 14px 2px;
+  border: 1px solid #f0c48a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff8f1 0%, #fff 100%);
+}
+
+.sparepart-edit-hint {
+  display: block;
+  margin-top: 6px;
+  color: #6b7c90;
+  font-size: 0.82rem;
+}
+
+.sparepart-edit-modal .form-actions {
+  border-top: none;
+  margin-top: 8px;
+  padding-top: 4px;
+}
+
+.sparepart-edit-modal .cancel-btn,
+.sparepart-edit-modal .submit-btn {
+  border-radius: 12px;
+}
+
+.sparepart-edit-modal .cancel-btn {
+  background: #fff;
+  color: #1a3a5f;
+  border: 1px solid #d5deea;
+}
+
+.sparepart-edit-modal .cancel-btn:hover {
+  background: #eef3f8;
+}
+
+.dark-theme .sparepart-edit-modal {
+  background: #2d2d2d;
+  border-color: #404040;
+}
+
+.dark-theme .sparepart-edit-modal .modal-header {
+  background: linear-gradient(135deg, #1a3a5f 0%, #244e7a 100%);
+}
+
+.dark-theme .sparepart-edit-modal .modal-header h2,
+.dark-theme .sparepart-edit-modal .close-btn {
+  color: #fff;
+}
+
+.dark-theme .sparepart-edit-modal .sparepart-form,
+.dark-theme .sparepart-edit-stock {
+  background: #1f1f1f;
+  border-color: #f4a261;
+}
+
+.dark-theme .sparepart-edit-modal .form-group label,
+.dark-theme .sparepart-edit-hint {
+  color: #e8eef5;
+}
+
+.dark-theme .sparepart-edit-modal .form-group input,
+.dark-theme .sparepart-edit-modal .styled-select__trigger,
+.dark-theme .sparepart-edit-modal .is-readonly,
+.dark-theme .sparepart-edit-modal input[readonly] {
+  background: #2d2d2d;
+  color: #e8eef5;
+  border-color: #404040;
+}
+
+.dark-theme .sparepart-edit-modal .cancel-btn {
+  background: #2d2d2d;
+  color: #e8eef5;
+  border-color: #404040;
+}
+
 /* Form */
 .sparepart-form {
   padding: 30px;

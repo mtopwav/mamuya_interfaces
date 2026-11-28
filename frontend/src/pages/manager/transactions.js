@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import StyledSelect from '../../components/StyledSelect';
+import StyledDateInput from '../../components/StyledDateInput';
 import PageLoader from '../../components/PageLoader';
 
 
@@ -1019,19 +1021,16 @@ function ManagerTransactions() {
       icon: 'question',
       title: 'Approve Transaction',
       html: `
-        <div style="text-align:left;">
-          <label for="manager-payment-type" style="display:block;margin-bottom:6px;font-weight:600;color:#1a3a5f;">
-            Payment type
-          </label>
-          <select
-            id="manager-payment-type"
-            class="swal2-select"
-            style="box-sizing:border-box;width:100%;margin:0;padding:8px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;"
-          >
-            <option value="">-- Select payment type --</option>
-            <option value="Sales">Sales</option>
-            <option value="Loan">Loan</option>
-          </select>
+        <p class="approve-type-lead">Payment type</p>
+        <div class="approve-type-list" id="manager-payment-type" data-value="">
+          <button type="button" class="approve-type-option" data-value="Sales">
+            <span class="approve-type-option__mark" aria-hidden="true"></span>
+            <span class="approve-type-option__title">Sales</span>
+          </button>
+          <button type="button" class="approve-type-option" data-value="Loan">
+            <span class="approve-type-option__mark" aria-hidden="true"></span>
+            <span class="approve-type-option__title">Loan</span>
+          </button>
         </div>
       `,
       showCancelButton: true,
@@ -1039,9 +1038,25 @@ function ManagerTransactions() {
       cancelButtonColor: '#6c757d',
       confirmButtonText: `Yes, ${actionText}`,
       focusConfirm: false,
+      customClass: {
+        popup: 'approve-type-popup',
+        htmlContainer: 'approve-type-body'
+      },
+      didOpen: () => {
+        const root = document.getElementById('manager-payment-type');
+        if (!root) return;
+        root.querySelectorAll('.approve-type-option').forEach((button) => {
+          button.addEventListener('click', () => {
+            root.dataset.value = button.dataset.value || '';
+            root.querySelectorAll('.approve-type-option').forEach((option) => {
+              option.classList.toggle('is-active', option === button);
+            });
+          });
+        });
+      },
       preConfirm: () => {
         const el = document.getElementById('manager-payment-type');
-        const val = el ? el.value : '';
+        const val = el ? el.dataset.value : '';
         if (!val) {
           Swal.showValidationMessage('Please select payment type');
           return;
@@ -1284,20 +1299,19 @@ function ManagerTransactions() {
               />
             </div>
             <div className="filter-box">
-              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="status-filter">
+              <StyledSelect value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="status-filter">
                 <option value="All">{t.allStatus}</option>
                 <option value="Pending">{t.pending}</option>
                 <option value="Approved">{t.approved}</option>
                 <option value="Rejected">{t.rejected}</option>
-              </select>
+              </StyledSelect>
             </div>
             <div className="manager-transactions-date-filters">
               <label className="manager-date-filter-label">
                 <FaCalendarAlt aria-hidden />
                 <span>{t.fromDate || 'From'}</span>
               </label>
-              <input
-                type="date"
+              <StyledDateInput
                 className="manager-date-filter-input"
                 value={dateFrom}
                 max={dateTo || undefined}
@@ -1307,8 +1321,7 @@ function ManagerTransactions() {
               <label className="manager-date-filter-label">
                 <span>{t.toDate || 'To'}</span>
               </label>
-              <input
-                type="date"
+              <StyledDateInput
                 className="manager-date-filter-input"
                 value={dateTo}
                 min={dateFrom || undefined}

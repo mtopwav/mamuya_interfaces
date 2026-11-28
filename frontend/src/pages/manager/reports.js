@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import StyledDateInput from '../../components/StyledDateInput';
 import PageLoader, { InlineDataLoader } from '../../components/PageLoader';
 
 import { useNavigate, Link, useLocation } from 'react-router-dom';
@@ -1185,8 +1186,7 @@ function ManagerReports() {
             <FaFilter className="manager-reports-date-filter-icon" aria-hidden />
             <label className="manager-reports-date-label">
               <span>{t.fromDate || 'From'}</span>
-              <input
-                type="date"
+              <StyledDateInput
                 className="manager-reports-date-input"
                 value={dateFrom}
                 max={dateTo || undefined}
@@ -1195,8 +1195,7 @@ function ManagerReports() {
             </label>
             <label className="manager-reports-date-label">
               <span>{t.toDate || 'To'}</span>
-              <input
-                type="date"
+              <StyledDateInput
                 className="manager-reports-date-input"
                 value={dateTo}
                 min={dateFrom || undefined}

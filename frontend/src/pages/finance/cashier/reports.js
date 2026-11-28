@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import StyledSelect from '../../../components/StyledSelect';
 import PageLoader from '../../../components/PageLoader';
 
 
@@ -20,6 +21,7 @@ import {
 import './dashboard.css';
 import './reports.css';
 import '../../sales/payments.css';
+import './cashierModals.css';
 import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
 import logo from '../../../images/logo.png';
@@ -896,7 +898,7 @@ function CashierReports() {
               </span>
             </div>
             <div className="reports-period-filter">
-              <select
+              <StyledSelect
                 value={paymentMethodFilter}
                 onChange={(e) => setPaymentMethodFilter(e.target.value)}
                 className="reports-period-select"
@@ -908,7 +910,7 @@ function CashierReports() {
                 <option value="mpesa">M-Pesa</option>
                 <option value="airtel">Airtel Money</option>
                 <option value="yas">Mix by YAS</option>
-              </select>
+              </StyledSelect>
             </div>
             <button
               onClick={handlePrintReports}
@@ -1049,7 +1051,7 @@ function CashierReports() {
               style={{ zIndex: 2000 }}
             >
               <div
-                className="modal-content view-modal"
+                className="modal-content view-modal cashier-modal"
                 onClick={(e) => e.stopPropagation()}
                 style={{ maxWidth: 520 }}
               >

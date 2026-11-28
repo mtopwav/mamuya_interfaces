@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import StyledSelect from '../../components/StyledSelect';
+import StyledDateInput from '../../components/StyledDateInput';
 import PageLoader from '../../components/PageLoader';
 
 
@@ -1160,7 +1162,7 @@ function Payments() {
               Payment slip
             </button>
             <div className="filter-box">
-              <select
+              <StyledSelect
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 className="status-filter"
@@ -1169,12 +1171,11 @@ function Payments() {
                 <option value="Pending">{t.pending}</option>
                 <option value="Approved">{t.approved}</option>
                 <option value="Rejected">{t.rejected}</option>
-              </select>
+              </StyledSelect>
             </div>
             <div className="filter-box">
               <label className="sales-reports-date-label">Date</label>
-              <input
-                type="date"
+              <StyledDateInput
                 className="status-filter sales-reports-date-input"
                 value={filterDate}
                 onChange={(e) => setFilterDate(e.target.value)}

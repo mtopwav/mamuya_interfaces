@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import StyledSelect from '../../components/StyledSelect';
 import PageLoader from '../../components/PageLoader';
 
 
@@ -1198,10 +1199,13 @@ function SpareParts() {
       {/* Add/Edit Spare Part Modal */}
       {showAddModal && (
         <div className="modal-overlay" onClick={closeAddSpareModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          <div className={`modal-content${editingPart ? ' sparepart-edit-modal' : ''}`} onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>{editingPart ? 'Edit spare part' : t.addSparePart}</h2>
-              <button className="close-btn" onClick={closeAddSpareModal}>×</button>
+              <div>
+                {editingPart && <p className="sparepart-edit-kicker">Update</p>}
+                <h2>{editingPart ? 'Edit spare part' : t.addSparePart}</h2>
+              </div>
+              <button type="button" className="close-btn" onClick={closeAddSpareModal} aria-label="Close">×</button>
             </div>
               <form onSubmit={handleAddPart} className="sparepart-form">
               <div className="form-group">
@@ -1227,7 +1231,7 @@ function SpareParts() {
                 </div>
                 <div className="form-group">
                   <label>{t.category} *</label>
-                  <select
+                  <StyledSelect
                     required
                     value={formData.category}
                     onChange={(e) => setFormData({...formData, category: e.target.value})}
@@ -1236,13 +1240,13 @@ function SpareParts() {
                     {categories.map(cat => (
                       <option key={cat.id} value={cat.name}>{capitalizeName(cat.name)}</option>
                     ))}
-                  </select>
+                  </StyledSelect>
                 </div>
               </div>
               <div className="form-row">
                 <div className="form-group">
                   <label>{t.brand} *</label>
-                  <select
+                  <StyledSelect
                     required
                     value={formData.brand}
                     onChange={(e) => setFormData({...formData, brand: e.target.value})}
@@ -1251,47 +1255,56 @@ function SpareParts() {
                     {brands.map(brand => (
                       <option key={brand.id} value={brand.name}>{capitalizeName(brand.name)}</option>
                     ))}
-                  </select>
+                  </StyledSelect>
                 </div>
                 <div className="form-group">
                   <label>{t.status} *</label>
                   <input
                     type="text"
                     readOnly
+                    className="is-readonly"
                     value={t.inStock}
-                    style={{ backgroundColor: '#f5f5f5', cursor: 'not-allowed' }}
                   />
                 </div>
               </div>
-              {editingPart && (
+              {editingPart ? (
+                <div className="sparepart-edit-stock">
+                  <div className="form-group">
+                    <label>{t.availableQuantity || 'Available quantity'}</label>
+                    <input
+                      type="text"
+                      readOnly
+                      className="is-readonly"
+                      value={editAvailableQuantity ?? ''}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>{t.addToStock || 'Quantity to add'}</label>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      value={formData.quantity}
+                      onChange={handleQuantityChange}
+                      placeholder={t.optionalAddStock || '0 = no change'}
+                    />
+                    <small className="sparepart-edit-hint">
+                      {t.addStockHint || 'Leave empty or 0 to keep current stock. Enter an amount to add to available quantity.'}
+                    </small>
+                  </div>
+                </div>
+              ) : (
                 <div className="form-group">
-                  <label>{t.availableQuantity || 'Available quantity'}</label>
+                  <label>{t.quantity} *</label>
                   <input
                     type="text"
-                    readOnly
-                    value={editAvailableQuantity ?? ''}
-                    style={{ backgroundColor: '#f5f5f5', cursor: 'not-allowed' }}
+                    inputMode="numeric"
+                    required
+                    value={formData.quantity}
+                    onChange={handleQuantityChange}
+                    placeholder={t.quantity}
                   />
                 </div>
               )}
-              <div className="form-group">
-                <label>
-                  {editingPart ? t.addToStock || 'Quantity to add' : `${t.quantity} *`}
-                </label>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  required={!editingPart}
-                  value={formData.quantity}
-                  onChange={handleQuantityChange}
-                  placeholder={editingPart ? (t.optionalAddStock || '0 = no change') : t.quantity}
-                />
-                {editingPart && (
-                  <small style={{ display: 'block', marginTop: 6, opacity: 0.85 }}>
-                    {t.addStockHint || 'Leave empty or 0 to keep current stock. Enter an amount to add to available quantity.'}
-                  </small>
-                )}
-              </div>
               <div className="form-row">
                 <div className="form-group">
                   <label>Wholesale price (TZS) *</label>

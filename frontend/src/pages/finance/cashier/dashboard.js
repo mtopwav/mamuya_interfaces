@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import StyledSelect from '../../../components/StyledSelect';
 import PageLoader from '../../../components/PageLoader';
 
 
@@ -747,7 +748,7 @@ function CashierDashboard() {
               <div className="section-actions">
                 <div className="filter-group">
                   <FaFilter className="filter-icon" />
-                  <select 
+                  <StyledSelect 
                     className="filter-select"
                     value={filterType}
                     onChange={(e) => setFilterType(e.target.value)}
@@ -759,11 +760,11 @@ function CashierDashboard() {
                     <option value="mpesa">M-Pesa</option>
                     <option value="yas">{t.mixByYas || 'Mix by YAS'}</option>
                     <option value="mixed">{t.allMethods || 'Mixed'}</option>
-                  </select>
+                  </StyledSelect>
                 </div>
                 <div className="filter-group">
                   <FaFilter className="filter-icon" />
-                  <select 
+                  <StyledSelect 
                     className="filter-select"
                     value={filterStatus}
                     onChange={(e) => setFilterStatus(e.target.value)}
@@ -772,7 +773,7 @@ function CashierDashboard() {
                     <option value="completed">{t.completed}</option>
                     <option value="pending">{t.pending}</option>
                     <option value="cancelled">{t.cancelled}</option>
-                  </select>
+                  </StyledSelect>
                 </div>
                 <div className="search-box">
                   <FaSearch className="search-icon" />

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import StyledDateInput from '../../components/StyledDateInput';
 import PageLoader from '../../components/PageLoader';
 
 
@@ -520,8 +521,7 @@ function SalesReports() {
             </div>
             <div className="filter-box">
               <label className="sales-reports-date-label">From</label>
-              <input
-                type="date"
+              <StyledDateInput
                 className="status-filter sales-reports-date-input"
                 value={dateFrom}
                 max={dateTo || undefined}
@@ -531,8 +531,7 @@ function SalesReports() {
             </div>
             <div className="filter-box">
               <label className="sales-reports-date-label">To</label>
-              <input
-                type="date"
+              <StyledDateInput
                 className="status-filter sales-reports-date-input"
                 value={dateTo}
                 min={dateFrom || undefined}

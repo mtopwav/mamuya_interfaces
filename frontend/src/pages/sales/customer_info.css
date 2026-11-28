@@ -601,6 +601,156 @@
   background: #e9ecef;
 }
 
+.customer-add-modal {
+  max-width: 480px;
+  border: 1px solid rgba(26, 58, 95, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(26, 58, 95, 0.18);
+}
+
+.customer-add-modal .modal-header {
+  background: linear-gradient(135deg, #1a3a5f 0%, #244e7a 100%);
+  border-bottom: none;
+  padding: 20px 22px;
+}
+
+.customer-add-kicker {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.customer-add-modal .modal-header h2 {
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.customer-add-modal .close-btn {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.customer-add-modal .close-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.customer-add-modal .customer-form {
+  padding: 22px;
+  background: #f6f8fb;
+}
+
+.customer-add-modal .form-group label {
+  color: #1a3a5f;
+  font-weight: 700;
+}
+
+.customer-add-modal .form-group input {
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #1f2a37;
+}
+
+.customer-add-modal .form-group input:focus {
+  border-color: #1a3a5f;
+  box-shadow: 0 0 0 3px rgba(26, 58, 95, 0.12);
+}
+
+.customer-add-modal .phone-input-wrapper {
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.customer-add-modal .phone-input-wrapper:focus-within {
+  border-color: #1a3a5f;
+  box-shadow: 0 0 0 3px rgba(26, 58, 95, 0.12);
+}
+
+.customer-add-modal .phone-prefix {
+  background: #eef3f8;
+  color: #1a3a5f;
+  font-weight: 700;
+  border-right: 1px solid #d5deea;
+}
+
+.customer-add-modal .phone-input-wrapper input {
+  flex: 1;
+  width: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.customer-add-modal .phone-input-wrapper input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.customer-add-modal .form-actions {
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: none;
+}
+
+.customer-add-modal .cancel-btn,
+.customer-add-modal .submit-btn {
+  border-radius: 12px;
+}
+
+.customer-add-modal .cancel-btn {
+  background: #fff;
+  color: #1a3a5f;
+  border: 1px solid #d5deea;
+}
+
+.customer-add-modal .cancel-btn:hover {
+  background: #eef3f8;
+}
+
+.customer-add-modal .submit-btn:disabled,
+.customer-add-modal .cancel-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.dark-theme .customer-add-modal {
+  background: #2d2d2d;
+  border-color: #404040;
+}
+
+.dark-theme .customer-add-modal .customer-form,
+.dark-theme .customer-add-modal .phone-input-wrapper,
+.dark-theme .customer-add-modal .form-group input {
+  background: #1f1f1f;
+  color: #e8eef5;
+  border-color: #404040;
+}
+
+.dark-theme .customer-add-modal .form-group label,
+.dark-theme .customer-add-modal .phone-prefix {
+  color: #e8eef5;
+}
+
+.dark-theme .customer-add-modal .phone-prefix {
+  background: #2d2d2d;
+  border-right-color: #404040;
+}
+
+.dark-theme .customer-add-modal .cancel-btn {
+  background: #2d2d2d;
+  color: #e8eef5;
+  border-color: #404040;
+}
+
 /* Form */
 .customer-form {
   padding: 30px;

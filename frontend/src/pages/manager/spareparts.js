@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import StyledSelect from '../../components/StyledSelect';
 import PageLoader, { TableDataLoader } from '../../components/PageLoader';
 
 import { useNavigate, Link, useLocation } from 'react-router-dom';
@@ -688,7 +689,7 @@ function ManagerSpareparts() {
               />
             </div>
             <div className="filter-box">
-              <select
+              <StyledSelect
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 className="status-filter"
@@ -697,7 +698,7 @@ function ManagerSpareparts() {
                 {categoryFilterOptions.map((cat) => (
                   <option key={cat} value={cat}>{capitalizeName(cat)}</option>
                 ))}
-              </select>
+              </StyledSelect>
             </div>
             <button
               type="button"
@@ -891,10 +892,13 @@ function ManagerSpareparts() {
 
       {showAddModal && (
         <div className="manager-modal-overlay" onClick={closeAddModal}>
-          <div className="manager-modal-content manager-add-spare-modal" onClick={(e) => e.stopPropagation()}>
+          <div className={`manager-modal-content manager-add-spare-modal${editingId ? ' is-editing' : ''}`} onClick={(e) => e.stopPropagation()}>
             <div className="manager-modal-header">
-              <h3>{editingId ? 'Edit spare part' : 'Add spare part'}</h3>
-              <button type="button" className="manager-modal-close" onClick={closeAddModal}>×</button>
+              <div>
+                <p className="manager-add-kicker">{editingId ? 'Update' : 'Spare part'}</p>
+                <h3>{editingId ? 'Edit spare part' : 'Add spare part'}</h3>
+              </div>
+              <button type="button" className="manager-modal-close" onClick={closeAddModal} aria-label="Close">×</button>
             </div>
             <form onSubmit={handleAddSpare} className="manager-add-spare-form">
               <div className="manager-form-body">
@@ -922,7 +926,7 @@ function ManagerSpareparts() {
                 </div>
                 <div className="manager-form-group">
                   <label>{t.category} <span className="manager-required">*</span></label>
-                  <select
+                  <StyledSelect
                     value={addForm.category_id}
                     onChange={(e) => setAddForm((f) => ({ ...f, category_id: e.target.value }))}
                     required
@@ -934,11 +938,11 @@ function ManagerSpareparts() {
                       .map((cat) => (
                         <option key={cat.id} value={cat.id}>{capitalizeName(cat.name)}</option>
                       ))}
-                  </select>
+                  </StyledSelect>
                 </div>
                 <div className="manager-form-group">
                   <label>Brand <span className="manager-required">*</span></label>
-                  <select
+                  <StyledSelect
                     value={addForm.brand_id}
                     onChange={(e) => setAddForm((f) => ({ ...f, brand_id: e.target.value }))}
                     required
@@ -950,40 +954,48 @@ function ManagerSpareparts() {
                       .map((b) => (
                         <option key={b.id} value={b.id}>{capitalizeName(b.name)}</option>
                       ))}
-                  </select>
+                  </StyledSelect>
                 </div>
-                {editingId != null && (
+                {editingId != null ? (
+                  <div className="manager-edit-stock">
+                    <div className="manager-form-group">
+                      <label>{t.availableQuantity || 'Available quantity'}</label>
+                      <input
+                        type="text"
+                        readOnly
+                        value={editAvailableQuantity ?? ''}
+                        className="manager-form-input is-readonly"
+                      />
+                    </div>
+                    <div className="manager-form-group">
+                      <label>{t.addToStock || 'Quantity to add'}</label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={addForm.quantity}
+                        onChange={(e) => setAddForm((f) => ({ ...f, quantity: e.target.value }))}
+                        placeholder={t.optionalAddStock || '0 = no change'}
+                        className="manager-form-input"
+                      />
+                      <small className="manager-field-hint">
+                        {t.addStockHint || 'Leave empty or 0 to keep current stock. Enter an amount to add to available quantity.'}
+                      </small>
+                    </div>
+                  </div>
+                ) : (
                   <div className="manager-form-group">
-                    <label>{t.availableQuantity || 'Available quantity'}</label>
+                    <label>{t.quantity} <span className="manager-required">*</span></label>
                     <input
-                      type="text"
-                      readOnly
-                      value={editAvailableQuantity ?? ''}
+                      type="number"
+                      min="0"
+                      value={addForm.quantity}
+                      onChange={(e) => setAddForm((f) => ({ ...f, quantity: e.target.value }))}
+                      placeholder="0"
+                      required
                       className="manager-form-input"
-                      style={{ backgroundColor: 'var(--manager-bg-muted, #f1f5f9)', cursor: 'not-allowed' }}
                     />
                   </div>
                 )}
-                <div className="manager-form-group">
-                  <label>
-                    {editingId != null ? t.addToStock || 'Quantity to add' : t.quantity}{' '}
-                    {editingId == null && <span className="manager-required">*</span>}
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    value={addForm.quantity}
-                    onChange={(e) => setAddForm((f) => ({ ...f, quantity: e.target.value }))}
-                    placeholder={editingId != null ? (t.optionalAddStock || '0 = no change') : '0'}
-                    required={editingId == null}
-                    className="manager-form-input"
-                  />
-                  {editingId != null && (
-                    <small style={{ display: 'block', marginTop: 6, opacity: 0.85 }}>
-                      {t.addStockHint || 'Leave empty or 0 to keep current stock. Enter an amount to add to available quantity.'}
-                    </small>
-                  )}
-                </div>
                 <div className="manager-form-row">
                   <div className="manager-form-group">
                     <label>{t.wholesalePrice} <span className="manager-required">*</span></label>
@@ -1027,8 +1039,7 @@ function ManagerSpareparts() {
                     type="text"
                     value={addForm.supplier}
                     readOnly
-                    className="manager-form-input"
-                    style={{ backgroundColor: 'var(--manager-bg-muted, #f1f5f9)', cursor: 'not-allowed' }}
+                    className="manager-form-input is-readonly"
                   />
                 </div>
               </div>
@@ -1037,7 +1048,7 @@ function ManagerSpareparts() {
                   {t.cancel}
                 </button>
                 <button type="submit" className="manager-modal-btn primary" disabled={submitting}>
-                  {submitting ? t.adding : t.addSparePart}
+                  {submitting ? t.adding : (editingId ? (t.update || 'Update') : t.addSparePart)}
                 </button>
               </div>
             </form>

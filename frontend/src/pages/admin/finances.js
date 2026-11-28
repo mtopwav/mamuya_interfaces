@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import StyledSelect from '../../components/StyledSelect';
+import StyledDateInput from '../../components/StyledDateInput';
 import PageLoader from '../../components/PageLoader';
 
 
@@ -682,8 +684,7 @@ function Finances() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <FaCalendarAlt style={{ color: '#1a3a5f' }} />
               <label style={{ fontSize: '0.9rem', color: '#666' }}>From</label>
-              <input
-                type="date"
+              <StyledDateInput
                 value={dateFrom}
                 max={dateTo || undefined}
                 onChange={(e) => setDateFrom(e.target.value)}
@@ -691,8 +692,7 @@ function Finances() {
                 style={{ maxWidth: '170px' }}
               />
               <label style={{ fontSize: '0.9rem', color: '#666' }}>To</label>
-              <input
-                type="date"
+              <StyledDateInput
                 value={dateTo}
                 min={dateFrom || undefined}
                 onChange={(e) => setDateTo(e.target.value)}
@@ -1036,7 +1036,7 @@ function Finances() {
               </div>
               <div className="form-group">
                 <label>Status</label>
-                <select
+                <StyledSelect
                   value={formData.status}
                   onChange={(e) =>
                     setFormData({ ...formData, status: e.target.value })
@@ -1044,7 +1044,7 @@ function Finances() {
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
-                </select>
+                </StyledSelect>
               </div>
               <div className="form-actions">
                 <button
