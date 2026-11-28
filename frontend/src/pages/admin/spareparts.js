@@ -22,6 +22,7 @@ import { FaChartLine, FaBox, FaMoneyBillAlt, FaUsers, FaShoppingCart, FaBars, Fa
 
 
 import './spareparts.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import { getCategories, getBrands, addSparePart, getSpareParts, updateSparePart, deleteSparePart } from '../../services/api';
 import { getCurrentDateTime, formatDateTime } from '../../utils/dateTime';

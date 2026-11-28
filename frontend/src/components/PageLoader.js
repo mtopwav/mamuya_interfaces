@@ -40,7 +40,7 @@ function PageSkeleton({ message }) {
           </div>
           <div className="page-skeleton__panel">
             <SkeletonBlock className="sk-panel-title" />
-            {Array.from({ length: 6 }, (_, index) => (
+            {Array.from({ length: 10 }, (_, index) => (
               <SkeletonBlock key={index} className="sk-row" />
             ))}
           </div>

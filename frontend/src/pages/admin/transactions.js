@@ -15,6 +15,7 @@ import { FaChartLine, FaBars, FaSignOutAlt, FaUser, FaSearch, FaFilter, FaEye, F
 
 import '../finance/accountant/dashboard.css';
 import '../finance/accountant/transactions.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import { getPayments, deletePayment, getRevenues } from '../../services/api';
 import ThemeToggle from '../../components/ThemeToggle';

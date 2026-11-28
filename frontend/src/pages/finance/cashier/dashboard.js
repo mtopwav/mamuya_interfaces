@@ -38,6 +38,7 @@ import {
   FaTimesCircle
 } from 'react-icons/fa';
 import './dashboard.css';
+import '../../sales/salesHeader.css';
 import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
 import logo from '../../../images/logo.png';

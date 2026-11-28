@@ -10,6 +10,7 @@ import { FaChartLine, FaBox, FaMoneyBillAlt, FaUsers, FaShoppingCart, FaBars, Fa
 
 
 import './setting.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import { changeAdminPassword } from '../../services/api';
 import { getCurrentDateTime } from '../../utils/dateTime';

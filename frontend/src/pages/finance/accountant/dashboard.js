@@ -8,6 +8,7 @@ import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { FaChartLine, FaBars, FaSignOutAlt, FaUser, FaArrowUp, FaArrowDown, FaFileInvoice, FaReceipt, FaChartBar, FaMoneyBillWave, FaArrowRight } from 'react-icons/fa';
 
 import './dashboard.css';
+import '../../sales/salesHeader.css';
 import logo from '../../../images/logo.png';
 import { getRevenues, getExpenses } from '../../../services/api';
 import ThemeToggle from '../../../components/ThemeToggle';

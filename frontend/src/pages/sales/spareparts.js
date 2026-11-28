@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
 import { FaChartLine, FaBox, FaUsers, FaBars, FaSignOutAlt, FaUser, FaSearch, FaTag, FaTags, FaWarehouse, FaMoneyBillWave, FaBarcode, FaLayerGroup, FaIndustry, FaCreditCard, FaInfoCircle, FaFileInvoice, FaCalendarAlt, FaBell } from 'react-icons/fa';
 
 import './spareparts.css';
+import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getSpareParts } from '../../services/api';
 import { getCurrentDateTime } from '../../utils/dateTime';

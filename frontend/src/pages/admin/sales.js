@@ -31,6 +31,7 @@ import {
 } from 'react-icons/fa';
 import './categories&brands.css';
 import '../sales/payments.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import { getPayments, createPayment, getCustomers, getEmployees, getSpareParts } from '../../services/api';
 import { formatDateTime, getCurrentDateTime } from '../../utils/dateTime';

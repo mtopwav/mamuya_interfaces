@@ -8,7 +8,7 @@ function Home() {
   const navigate = useNavigate();
 
   const handleGetStarted = () => {
-    navigate('/maintenance');
+    navigate('/login');
   };
 
   const features = [

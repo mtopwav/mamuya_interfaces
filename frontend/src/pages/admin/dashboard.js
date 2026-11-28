@@ -21,6 +21,7 @@ import {
   FaBell
 } from 'react-icons/fa';
 import './dashboard.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import { getCurrentDateTime } from '../../utils/dateTime';
 import { useTranslation } from '../../utils/useTranslation';

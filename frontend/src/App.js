@@ -96,13 +96,15 @@ function AutoLogoutWatcher() {
   return null;
 }
 
-function App() {
+const SKELETON_SECTIONS = /^\/(admin|sales|manager|finance\/cashier|finance\/accountant)(\/|$)/;
+
+function AppRoutes() {
+  const location = useLocation();
+  const showSkeleton = !maintenanceMode && SKELETON_SECTIONS.test(location.pathname);
+
   return (
-    <BrowserRouter>
-      <ThemeApplicator />
-      <AutoLogoutWatcher />
-      <Suspense fallback={<PageLoader message="Loading..." />}>
-        <Routes>
+    <Suspense fallback={showSkeleton ? <PageLoader message="Loading..." /> : null}>
+      <Routes>
           {maintenanceMode ? (
             <Route path="*" element={<Maintenance />} />
           ) : (
@@ -163,7 +165,16 @@ function App() {
           </>
           )}
         </Routes>
-      </Suspense>
+    </Suspense>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <ThemeApplicator />
+      <AutoLogoutWatcher />
+      <AppRoutes />
     </BrowserRouter>
   );
 }

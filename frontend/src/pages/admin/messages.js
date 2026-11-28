@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PageLoader from '../../components/PageLoader';
+import '../sales/salesHeader.css';
 import { useNavigate, Link } from 'react-router-dom';
 import { 
   FaChartLine, 
@@ -172,42 +173,20 @@ function Messages() {
 
       {/* Main Content */}
       <div style={{ flex: 1, marginLeft: sidebarOpen ? '260px' : '70px', transition: 'margin-left 0.3s ease', minHeight: '100vh', padding: '30px' }}>
-        <header style={{ background: 'white', padding: '20px 30px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)', marginBottom: '30px', borderRadius: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <button onClick={() => setSidebarOpen(!sidebarOpen)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', color: '#1a3a5f', cursor: 'pointer', padding: '8px', borderRadius: '4px' }}>
+        <header className="dashboard-header" style={{ marginBottom: '30px', borderRadius: '16px' }}>
+          <div className="header-left">
+            <button type="button" className="menu-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}>
               <FaBars />
             </button>
-            <h1 style={{ fontSize: '1.8rem', fontWeight: 600, color: '#1a3a5f', margin: 0 }}>{t.messages}</h1>
+            <h1 className="page-title">{t.messages}</h1>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <div style={{ 
-              marginRight: '20px', 
-              fontSize: '14px', 
-              color: '#666',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px'
-            }}>
-              <FaCalendarAlt style={{ fontSize: '16px' }} />
+          <div className="header-right">
+            <div className="date-time-display">
+              <FaCalendarAlt />
               <span>{currentDateTime}</span>
             </div>
-            <button 
+            <button
               className="notification-btn"
-              style={{
-                background: 'none',
-                border: 'none',
-                cursor: 'default',
-                position: 'relative',
-                marginRight: '15px',
-                padding: '8px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#666',
-                fontSize: '18px',
-                transition: 'all 0.3s ease'
-              }}
               disabled
               title="New operations count"
             >
@@ -235,14 +214,12 @@ function Messages() {
                 </span>
               )}
             </button>
-            <div style={{ marginRight: '15px' }}>
-              <ThemeToggle />
+            <ThemeToggle />
+            <div className="user-info">
+              <FaUser className="user-icon" />
+              <span className="user-name">{user?.username || 'Admin'}</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#1a3a5f' }}>
-              <FaUser style={{ fontSize: '1.2rem' }} />
-              <span style={{ fontWeight: 500 }}>{user?.username || 'Admin'}</span>
-            </div>
-            <button onClick={handleLogout} style={{ background: '#dc3545', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button type="button" className="logout-btn" onClick={handleLogout}>
               <FaSignOutAlt /> {t.logout}
             </button>
           </div>

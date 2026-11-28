@@ -8,6 +8,7 @@ import { FaChartLine, FaBox, FaUsers, FaBars, FaSignOutAlt, FaUser, FaCreditCard
 
 import './dashboard.css';
 import './generateSalesForm.css';
+import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getCustomers, getSpareParts, createPayment } from '../../services/api';
 import { getCurrentDateTime } from '../../utils/dateTime';

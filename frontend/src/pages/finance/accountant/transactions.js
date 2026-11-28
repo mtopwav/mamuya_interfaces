@@ -31,6 +31,7 @@ import '../cashier/dashboard.css';
 import './transactions.css';
 import '../../sales/payments.css';
 import '../cashier/reports.css';
+import '../../sales/salesHeader.css';
 import logo from '../../../images/logo.png';
 import { getPayments } from '../../../services/api';
 import Swal from 'sweetalert2';

@@ -133,23 +133,21 @@ function Login() {
         <div className="login-container">
           
 
-          {/* Login Form Card */}
           <div className="login-card">
-            {/* Logo */}
-            <div className="login-logo-container">
+            <div className="login-card-header">
               <img src={logo} alt="Mamuya Auto Spare Parts Logo" className="login-logo" />
+              <p className="login-kicker">Mamuya Auto Spare Parts</p>
+              <h2 className="login-title">Sign in</h2>
+              <p className="login-subtitle">Use your account to continue</p>
             </div>
-            <h2 className="login-title">Login</h2>
-            <p className="login-subtitle">Sign in to your account</p>
-
-            {error && (
-              <div className="alert alert-error">
-                {error}
-              </div>
-            )}
 
             <form onSubmit={handleSubmit} className="login-form">
-              {/* Username/Email/Position Field */}
+              {error && (
+                <div className="alert alert-error">
+                  {error}
+                </div>
+              )}
+
               <div className="form-group">
                 <label htmlFor="email" className="form-label">
                   Username / Position
@@ -164,7 +162,7 @@ function Login() {
                   placeholder="Enter username"
                   required
                 />
-                <small className="form-text" style={{ color: '#6c757d', fontSize: '0.85rem', marginTop: '5px', display: 'block' }}>
+                <small className="login-hint">
                   Admins: use your username. Finance: use position (Accountant or Cashier).
                 </small>
               </div>
@@ -224,17 +222,16 @@ function Login() {
               <button type="submit" className="login-btn" disabled={loading}>
                 {loading ? 'Logging in...' : 'Login'}
               </button>
-            </form>
 
-            {/* Additional Info */}
-            <div className="login-footer-text">
-              <p>
-                Don't have an account?{' '}
-                <a href="#register" className="register-link">
-                  Contact Administrator
-                </a>
-              </p>
-            </div>
+              <div className="login-footer-text">
+                <p>
+                  Don't have an account?{' '}
+                  <a href="#register" className="register-link">
+                    Contact Administrator
+                  </a>
+                </p>
+              </div>
+            </form>
           </div>
         </div>
       </main>

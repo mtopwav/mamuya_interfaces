@@ -20,6 +20,7 @@ import {
   FaBell
 } from 'react-icons/fa';
 import './dashboard.css';
+import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getPayments, getCustomers } from '../../services/api';
 import { getCurrentDateTime } from '../../utils/dateTime';

@@ -24,6 +24,7 @@ import {
 } from 'react-icons/fa';
 import './dashboard.css';
 import './salaries.css';
+import '../../sales/salesHeader.css';
 import logo from '../../../images/logo.png';
 import { getEmployees, getSalaries, createSalary, updateSalary } from '../../../services/api';
 import Swal from 'sweetalert2';

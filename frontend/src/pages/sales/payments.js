@@ -30,6 +30,7 @@ import {
   FaDownload
 } from 'react-icons/fa';
 import './payments.css';
+import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getPayments, updatePaymentStatus, apiRequest, getSpareParts } from '../../services/api';
 

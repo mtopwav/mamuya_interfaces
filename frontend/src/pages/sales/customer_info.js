@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
 import { FaChartLine, FaBox, FaUsers, FaBars, FaSignOutAlt, FaUser, FaPlus, FaSearch, FaEdit, FaPhone, FaIdCard, FaMapMarkerAlt, FaCreditCard, FaInfoCircle, FaFileInvoice, FaCalendarAlt, FaBell } from 'react-icons/fa';
 
 import './customer_info.css';
+import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getCustomers, addCustomer, updateCustomer } from '../../services/api';
 

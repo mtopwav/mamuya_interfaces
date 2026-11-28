@@ -24,6 +24,7 @@ import {
 } from 'react-icons/fa';
 import './dashboard.css';
 import './expenses.css';
+import '../../sales/salesHeader.css';
 import logo from '../../../images/logo.png';
 import { getExpenses, createExpense, updateExpense } from '../../../services/api';
 import Swal from 'sweetalert2';

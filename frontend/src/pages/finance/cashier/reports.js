@@ -22,6 +22,7 @@ import './dashboard.css';
 import './reports.css';
 import '../../sales/payments.css';
 import './cashierModals.css';
+import '../../sales/salesHeader.css';
 import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
 import logo from '../../../images/logo.png';

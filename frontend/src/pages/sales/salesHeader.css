@@ -1,0 +1,129 @@
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header),
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #1a3a5f 0%, #244e7a 100%) !important;
+  border-bottom: none !important;
+  box-shadow: 0 8px 24px rgba(26, 58, 95, 0.18);
+  padding: 16px 28px;
+  gap: 16px;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .page-title,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .page-title {
+  color: #fff !important;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .menu-toggle,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .menu-toggle {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .menu-toggle:hover,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .header-left,
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .date-time-display,
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .date-time-display span,
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .date-time-display svg,
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .manager-date-time,
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .manager-date-time span,
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .manager-date-time svg,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .date-time-display,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .date-time-display span,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .date-time-display svg,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .manager-date-time,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .manager-date-time span,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .manager-date-time svg {
+  color: #fff !important;
+  margin-right: 0;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .notification-btn,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .notification-btn {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  margin-right: 0;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .notification-btn:hover:not(:disabled),
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .notification-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .user-info,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .user-info {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .user-icon,
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .user-name,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .user-icon,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .user-name {
+  color: #fff !important;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .logout-btn,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: #dc3545;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .theme-toggle-btn,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .theme-toggle-btn,
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .language-selector-btn,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .language-selector-btn {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+}
+
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .theme-toggle-btn:hover,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .theme-toggle-btn:hover,
+:is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .language-selector-btn:hover,
+.dark-theme :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .language-selector-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+@media (max-width: 768px) {
+  :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) {
+    padding: 14px 16px;
+  }
+
+  :is(.dashboard-header, .payments-header, .customer-info-header, .spareparts-header, .finance-header, .employees-header, .settings-header, .categories-brands-header, .manager-reports-header, .receipts-header) .page-title {
+    font-size: 1.15rem;
+  }
+}

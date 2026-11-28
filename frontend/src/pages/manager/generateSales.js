@@ -23,6 +23,7 @@ import {
 import '../sales/payments.css';
 import '../sales/dashboard.css';
 import '../sales/generateSalesForm.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import { getCustomers, getSpareParts, createPayment } from '../../services/api';
 import { getCurrentDateTime } from '../../utils/dateTime';

@@ -27,6 +27,7 @@ import {
   FaBell
 } from 'react-icons/fa';
 import './categories&brands.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import { getCategories, addCategory, updateCategory, deleteCategory, getBrands, addBrand, updateBrand, deleteBrand } from '../../services/api';
 import { getCurrentDateTime, formatDate } from '../../utils/dateTime';

@@ -29,6 +29,7 @@ import {
 import '../../sales/payments.css';
 import './receipts.css';
 import './cashierModals.css';
+import '../../sales/salesHeader.css';
 import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';
 import logo from '../../../images/logo.png';

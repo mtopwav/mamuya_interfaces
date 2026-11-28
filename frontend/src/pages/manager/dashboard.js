@@ -7,6 +7,7 @@ import { FaChartLine, FaBars, FaSignOutAlt, FaUser, FaMoneyBillWave, FaChartBar,
 import Swal from 'sweetalert2';
 import '../sales/payments.css';
 import './dashboard.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import ThemeToggle from '../../components/ThemeToggle';
 import LanguageSelector from '../../components/LanguageSelector';

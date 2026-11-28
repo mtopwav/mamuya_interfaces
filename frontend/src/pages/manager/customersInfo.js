@@ -27,6 +27,7 @@ import {
 } from 'react-icons/fa';
 import '../sales/payments.css';
 import '../sales/customer_info.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import { getCustomers, addCustomer, updateCustomer } from '../../services/api';
 import { getCurrentDateTime } from '../../utils/dateTime';

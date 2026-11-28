@@ -23,6 +23,7 @@ import {
 } from 'react-icons/fa';
 import './dashboard.css';
 import './payments.css';
+import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getPayments } from '../../services/api';
 import { formatDateTime, getCurrentDateTime } from '../../utils/dateTime';

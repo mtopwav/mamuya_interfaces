@@ -11,6 +11,7 @@ import { FaBars, FaCalendarAlt, FaChartBar, FaChartLine, FaCheckCircle, FaClock,
 import '../../sales/payments.css';
 
 import '../../manager/loans.css';
+import '../../sales/salesHeader.css';
 import logo from '../../../images/logo.png';
 import ThemeToggle from '../../../components/ThemeToggle';
 import LanguageSelector from '../../../components/LanguageSelector';

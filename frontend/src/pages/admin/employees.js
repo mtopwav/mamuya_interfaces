@@ -32,6 +32,7 @@ import {
   FaBell
 } from 'react-icons/fa';
 import './employees.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import { addEmployee, getEmployees, updateEmployee, deleteEmployee } from '../../services/api';
 import { getCurrentDateTime } from '../../utils/dateTime';

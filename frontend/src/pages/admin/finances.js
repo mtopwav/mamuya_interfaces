@@ -10,6 +10,7 @@ import Swal from 'sweetalert2';
 import { FaChartLine, FaBox, FaMoneyBillAlt, FaUsers, FaShoppingCart, FaBars, FaSignOutAlt, FaChartBar, FaCog, FaUser, FaEnvelope, FaTags, FaSearch, FaEdit, FaTrash, FaCalculator, FaCashRegister, FaPhone, FaIdCard, FaEye, FaEyeSlash, FaCheckCircle, FaTimesCircle, FaClock, FaHistory, FaCalendarAlt, FaBell } from 'react-icons/fa';
 
 import './categories&brands.css';
+import '../sales/salesHeader.css';
 import logo from '../../images/logo.png';
 import {
   getEmployees,
