@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { getTheme, applyTheme } from './utils/theme';
 import { getSectionFromPath } from './utils/settingsSection';
@@ -9,12 +9,40 @@ import './App.css';
 const Home = React.lazy(() => import('./pages/Home'));
 const Login = React.lazy(() => import('./pages/login'));
 const Dashboard = React.lazy(() => import('./pages/admin/dashboard'));
-const SalesSpareParts = React.lazy(() => import('./pages/sales/spareparts'));
-const SalesDashboard = React.lazy(() => import('./pages/sales/dashboard'));
-const SalesCustomerInfo = React.lazy(() => import('./pages/sales/customer_info'));
-const GenerateSales = React.lazy(() => import('./pages/sales/generate_sales'));
-const SalesPayments = React.lazy(() => import('./pages/sales/payments'));
-const SalesInfo = React.lazy(() => import('./pages/sales/sales_reports'));
+let salesModule = null;
+let salesModulePromise = null;
+
+function loadSalesPages() {
+  if (salesModule) return Promise.resolve(salesModule);
+  if (!salesModulePromise) {
+    salesModulePromise = import('./pages/sales').then((mod) => {
+      salesModule = mod;
+      return mod;
+    });
+  }
+  return salesModulePromise;
+}
+
+function SalesRoute({ page }) {
+  const [, refresh] = useState(0);
+  const Page = salesModule ? salesModule[page] : null;
+
+  useEffect(() => {
+    if (salesModule && salesModule[page]) return undefined;
+    let live = true;
+    loadSalesPages()
+      .then(() => {
+        if (live) refresh((value) => value + 1);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [page]);
+
+  if (!Page) return <PageLoader message="Loading..." />;
+  return <Page />;
+}
 const SpareParts = React.lazy(() => import('./pages/admin/spareparts'));
 const Sales = React.lazy(() => import('./pages/admin/sales'));
 const Employees = React.lazy(() => import('./pages/admin/employees'));
@@ -102,6 +130,12 @@ function AppRoutes() {
   const location = useLocation();
   const showSkeleton = !maintenanceMode && SKELETON_SECTIONS.test(location.pathname);
 
+  useEffect(() => {
+    if (location.pathname === '/login' || location.pathname.startsWith('/sales')) {
+      loadSalesPages().catch(() => {});
+    }
+  }, [location.pathname]);
+
   return (
     <Suspense fallback={showSkeleton ? <PageLoader message="Loading..." /> : null}>
       <Routes>
@@ -128,12 +162,12 @@ function AppRoutes() {
           <Route path="/admin/settings" element={<Settings />} />
 
           {/* Employee Routes */}
-          <Route path="/sales/dashboard" element={<SalesDashboard />} />
-          <Route path="/sales/customer_info" element={<SalesCustomerInfo />} />
-          <Route path="/sales/generate_sales" element={<GenerateSales />} />
-          <Route path="/sales/payments" element={<SalesPayments />} />
-          <Route path="/sales/spareparts" element={<SalesSpareParts />} />
-          <Route path="/sales/sales_reports" element={<SalesInfo />} />
+          <Route path="/sales/dashboard" element={<SalesRoute page="SalesDashboard" />} />
+          <Route path="/sales/customer_info" element={<SalesRoute page="SalesCustomerInfo" />} />
+          <Route path="/sales/generate_sales" element={<SalesRoute page="GenerateSales" />} />
+          <Route path="/sales/payments" element={<SalesRoute page="SalesPayments" />} />
+          <Route path="/sales/spareparts" element={<SalesRoute page="SalesSpareParts" />} />
+          <Route path="/sales/sales_reports" element={<SalesRoute page="SalesReports" />} />
 
           {/* Finance Employee Routes */}
           <Route path="/finance/accountant/dashboard" element={<AccountantDashboard />} />

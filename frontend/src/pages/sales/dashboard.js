@@ -1,8 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader from '../../components/PageLoader';
-
-
-
 import { useNavigate, Link } from 'react-router-dom';
 import { 
   FaChartLine, 
@@ -23,6 +19,7 @@ import './dashboard.css';
 import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getPayments, getCustomers } from '../../services/api';
+import { loadSalesData, peekSalesData, readSalesUser } from './salesData';
 import { getCurrentDateTime } from '../../utils/dateTime';
 import ThemeToggle from '../../components/ThemeToggle';
 import LanguageSelector from '../../components/LanguageSelector';
@@ -34,9 +31,8 @@ import Swal from 'sweetalert2';
 function SalesDashboard() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const [user, setUser] = useState(null);
+  const [user] = useState(readSalesUser);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [loading, setLoading] = useState(true);
   const [payments, setPayments] = useState([]);
   const [customers, setCustomers] = useState([]);
   const [recentActivities, setRecentActivities] = useState([]);
@@ -44,33 +40,17 @@ function SalesDashboard() {
   const [notificationCount, setNotificationCount] = useState(0);
 
   useEffect(() => {
-    // Get user data from storage
-    const userData = localStorage.getItem('user') || sessionStorage.getItem('user');
-    
-    if (userData) {
-      try {
-        const parsedUser = JSON.parse(userData);
-        setUser(parsedUser);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error parsing user data:', error);
-        setLoading(false);
-        setTimeout(() => navigate('/login'), 2000);
-      }
-    } else {
-      setLoading(false);
-      setTimeout(() => navigate('/login'), 1000);
+    if (!user) {
+      navigate('/login', { replace: true });
+      return undefined;
     }
 
-    // Load payments for recent activities
-    const loadPayments = async () => {
-      try {
-        const response = await getPayments();
-        if (response.success && response.payments) {
+    const loadPaymentsFrom = (response) => {
+        if (response?.success && response.payments) {
           setPayments(response.payments);
           
           // Transform payments to recent activities
-          const activities = response.payments
+          const activities = [...response.payments]
             .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
             .slice(0, 5)
             .map((payment) => {
@@ -146,25 +126,25 @@ function SalesDashboard() {
 
           setRecentActivities(activities);
         }
-      } catch (error) {
-        console.error('Error loading payments for activities:', error);
+    };
+
+    const loadCustomersFrom = (response) => {
+      if (response?.success && response.customers) {
+        setCustomers(response.customers);
       }
     };
 
-    // Load customers
-    const loadCustomers = async () => {
-      try {
-        const response = await getCustomers();
-        if (response.success && response.customers) {
-          setCustomers(response.customers);
-        }
-      } catch (error) {
-        console.error('Error loading customers:', error);
-      }
-    };
+    const cachedPayments = peekSalesData('payments');
+    if (cachedPayments) loadPaymentsFrom(cachedPayments);
+    const cachedCustomers = peekSalesData('customers');
+    if (cachedCustomers) loadCustomersFrom(cachedCustomers);
 
-    loadPayments();
-    loadCustomers();
+    loadSalesData('payments', getPayments).then(loadPaymentsFrom).catch((error) => {
+      console.error('Error loading payments for activities:', error);
+    });
+    loadSalesData('customers', getCustomers).then(loadCustomersFrom).catch((error) => {
+      console.error('Error loading customers:', error);
+    });
 
     // Initialize and update current date/time every second
     setCurrentDateTime(getCurrentDateTime());
@@ -183,29 +163,10 @@ function SalesDashboard() {
       clearInterval(dateTimeInterval);
       window.removeEventListener('unviewedOperationsChanged', updateNotificationCount);
     };
-  }, [navigate, t.justNow, t.minutesAgo, t.min, t.mins, t.hoursAgo, t.hour, t.hours, t.daysAgo, t.day, t.days, t.unknownCustomer, t.pending, t.approved, t.rejected, t.saleDescription]);
+  }, [navigate, user, t.justNow, t.minutesAgo, t.min, t.mins, t.hoursAgo, t.hour, t.hours, t.daysAgo, t.day, t.days, t.unknownCustomer, t.pending, t.approved, t.rejected, t.saleDescription]);
 
-  // Show loading while checking authentication
-  if (loading) {
-    return <PageLoader message={t.loading} />;
-  }
-
-  // If no user after loading, show message
   if (!user) {
-    return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
-        minHeight: '100vh',
-        fontSize: '1.2rem',
-        backgroundColor: '#f5f7fa',
-        flexDirection: 'column',
-        gap: '20px'
-      }}>
-        <p>No user session found. Redirecting to login...</p>
-      </div>
-    );
+    return null;
   }
 
   const handleLogout = async () => {
@@ -319,6 +280,17 @@ function SalesDashboard() {
     .reduce((sum, p) => sum + (parseFloat(p.total_amount) || 0), 0);
 
   // Calculate total customers
+  const weekAgo = new Date(today);
+  weekAgo.setDate(weekAgo.getDate() - 6);
+  const thisWeekApproved = payments.filter((p) => {
+    if (p.status !== 'Approved') return false;
+    const pDate = new Date(p.created_at);
+    pDate.setHours(0, 0, 0, 0);
+    return pDate.getTime() >= weekAgo.getTime() && pDate.getTime() <= today.getTime();
+  });
+  const thisWeekSales = thisWeekApproved.reduce((sum, p) => sum + (parseFloat(p.total_amount) || 0), 0);
+  const pendingOrderCount = payments.filter((p) => p.status === 'Pending').length;
+
   const totalCustomers = customers.length;
 
   // Calculate today's new customers
@@ -555,7 +527,7 @@ function SalesDashboard() {
                   <button className="action-btn info" onClick={() => navigate('/sales/payments')}>
                     <FaCreditCard /> {t.payments}
                   </button>
-                  <button className="action-btn warning">
+                  <button className="action-btn warning" onClick={() => navigate('/sales/generate_sales')}>
                     <FaFileInvoice /> {t.generateInvoice}
                   </button>
                 </div>
@@ -567,17 +539,17 @@ function SalesDashboard() {
           <div className="summary-grid">
             <div className="summary-card">
               <h3>{t.thisWeekSales}</h3>
-              <p className="summary-value">TZS 2,450,000</p>
-              <span className="summary-label">32 {t.ordersCompleted}</span>
+              <p className="summary-value">{formatCurrency(thisWeekSales)}</p>
+              <span className="summary-label">{thisWeekApproved.length} {t.ordersCompleted}</span>
             </div>
             <div className="summary-card">
               <h3>{t.pendingOrders}</h3>
-              <p className="summary-value">5</p>
+              <p className="summary-value">{pendingOrderCount}</p>
               <span className="summary-label">{t.awaitingProcessing}</span>
             </div>
             <div className="summary-card">
               <h3>{t.activeCustomers}</h3>
-              <p className="summary-value">156</p>
+              <p className="summary-value">{totalCustomers}</p>
               <span className="summary-label">{t.registeredCustomers}</span>
             </div>
           </div>

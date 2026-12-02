@@ -1,8 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader from '../../components/PageLoader';
-
-
-
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import { FaChartLine, FaBox, FaUsers, FaBars, FaSignOutAlt, FaUser, FaSearch, FaTag, FaTags, FaWarehouse, FaMoneyBillWave, FaBarcode, FaLayerGroup, FaIndustry, FaCreditCard, FaInfoCircle, FaFileInvoice, FaCalendarAlt, FaBell } from 'react-icons/fa';
@@ -11,6 +7,7 @@ import './spareparts.css';
 import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getSpareParts } from '../../services/api';
+import { loadSalesData, peekSalesData, readSalesUser } from './salesData';
 import { getCurrentDateTime } from '../../utils/dateTime';
 import ThemeToggle from '../../components/ThemeToggle';
 import LanguageSelector from '../../components/LanguageSelector';
@@ -20,9 +17,8 @@ import { useTranslation } from '../../utils/useTranslation';
 function SalesSpareParts() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const [user, setUser] = useState(null);
+  const [user] = useState(readSalesUser);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [showViewModal, setShowViewModal] = useState(false);
   const [selectedPart] = useState(null);
@@ -31,29 +27,13 @@ function SalesSpareParts() {
   const [notificationCount, setNotificationCount] = useState(0);
 
   useEffect(() => {
-    // Get user data from storage
-    const userData = localStorage.getItem('user') || sessionStorage.getItem('user');
-    
-    if (userData) {
-      try {
-        const parsedUser = JSON.parse(userData);
-        setUser(parsedUser);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error parsing user data:', error);
-        setLoading(false);
-        setTimeout(() => navigate('/login'), 2000);
-      }
-    } else {
-      setLoading(false);
-      setTimeout(() => navigate('/login'), 1000);
+    if (!user) {
+      navigate('/login', { replace: true });
+      return undefined;
     }
 
-    // Load spare parts from database
-    const loadSpareParts = async () => {
-      try {
-        const response = await getSpareParts();
-        if (response.success && response.spareParts) {
+    const applySpareParts = (response) => {
+        if (response?.success && response.spareParts) {
           // Map database fields to component format
           const formattedParts = response.spareParts.map(part => ({
             id: part.id,
@@ -73,18 +53,19 @@ function SalesSpareParts() {
           }));
           setSpareParts(formattedParts);
         }
-      } catch (error) {
-        console.error('Error loading spare parts:', error);
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: error.message || 'Failed to load spare parts. Please try again.',
-          confirmButtonColor: '#1a3a5f'
-        });
-      }
     };
 
-    loadSpareParts();
+    const cachedParts = peekSalesData('spareParts');
+    if (cachedParts) applySpareParts(cachedParts);
+    loadSalesData('spareParts', getSpareParts).then(applySpareParts).catch((error) => {
+      console.error('Error loading spare parts:', error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: error.message || 'Failed to load spare parts. Please try again.',
+        confirmButtonColor: '#1a3a5f'
+      });
+    });
 
     // Update current date/time every second
     const dateTimeInterval = setInterval(() => {
@@ -102,27 +83,10 @@ function SalesSpareParts() {
       clearInterval(dateTimeInterval);
       window.removeEventListener('unviewedOperationsChanged', updateNotificationCount);
     };
-  }, [navigate]);
-
-  if (loading) {
-    return <PageLoader message={t.loading} />;
-  }
+  }, [navigate, user]);
 
   if (!user) {
-    return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
-        minHeight: '100vh',
-        fontSize: '1.2rem',
-        backgroundColor: '#f5f7fa',
-        flexDirection: 'column',
-        gap: '20px'
-      }}>
-        <p>No user session found. Redirecting to login...</p>
-      </div>
-    );
+    return null;
   }
 
   const handleLogout = async () => {

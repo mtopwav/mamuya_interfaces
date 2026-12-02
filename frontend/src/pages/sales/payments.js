@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StyledSelect from '../../components/StyledSelect';
 import StyledDateInput from '../../components/StyledDateInput';
-import PageLoader from '../../components/PageLoader';
-
-
-
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -33,6 +29,7 @@ import './payments.css';
 import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getPayments, updatePaymentStatus, apiRequest, getSpareParts } from '../../services/api';
+import { loadSalesData, peekSalesData, putSalesData, readSalesUser } from './salesData';
 
 import { getCurrentDateTime } from '../../utils/dateTime';
 import ThemeToggle from '../../components/ThemeToggle';
@@ -43,9 +40,8 @@ import { useTranslation } from '../../utils/useTranslation';
 function Payments() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const [user, setUser] = useState(null);
+  const [user] = useState(readSalesUser);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
   const [filterDate, setFilterDate] = useState('');
@@ -75,56 +71,40 @@ function Payments() {
   const [showNewEditSpareDropdown, setShowNewEditSpareDropdown] = useState(false);
 
   useEffect(() => {
-    // Get user data from storage
-    const userData = localStorage.getItem('user') || sessionStorage.getItem('user');
-    
-    if (userData) {
-      try {
-        const parsedUser = JSON.parse(userData);
-        setUser(parsedUser);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error parsing user data:', error);
-        setLoading(false);
-        setTimeout(() => navigate('/login'), 2000);
-      }
-    } else {
-      setLoading(false);
-      setTimeout(() => navigate('/login'), 1000);
+    if (!user) {
+      navigate('/login', { replace: true });
+      return undefined;
     }
 
-    // Load payments from database
-    const loadPayments = async () => {
-      try {
-        const response = await getPayments();
-        if (response.success && response.payments) {
-          setPayments(response.payments);
-        }
-      } catch (error) {
-        console.error('Error loading payments:', error);
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: error.message || 'Failed to load payments. Please try again.',
-          confirmButtonColor: '#1a3a5f'
-        });
+    const applyPayments = (response) => {
+      if (response?.success && response.payments) {
+        setPayments(response.payments);
       }
     };
 
-    // Load spare parts from database (for adding new sparepart in edit modal)
-    const loadSpareparts = async () => {
-      try {
-        const response = await getSpareParts();
-        if (response.success && response.spareParts) {
-          setSpareparts(response.spareParts);
-        }
-      } catch (error) {
-        console.error('Error loading spare parts for payments edit modal:', error);
+    const applySpareparts = (response) => {
+      if (response?.success && response.spareParts) {
+        setSpareparts(response.spareParts);
       }
     };
 
-    loadPayments();
-    loadSpareparts();
+    const cachedPayments = peekSalesData('payments');
+    if (cachedPayments) applyPayments(cachedPayments);
+    const cachedParts = peekSalesData('spareParts');
+    if (cachedParts) applySpareparts(cachedParts);
+
+    loadSalesData('payments', getPayments).then(applyPayments).catch((error) => {
+      console.error('Error loading payments:', error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: error.message || 'Failed to load payments. Please try again.',
+        confirmButtonColor: '#1a3a5f'
+      });
+    });
+    loadSalesData('spareParts', getSpareParts).then(applySpareparts).catch((error) => {
+      console.error('Error loading spare parts for payments edit modal:', error);
+    });
 
     // Update current date/time every second
     const dateTimeInterval = setInterval(() => {
@@ -142,7 +122,7 @@ function Payments() {
       clearInterval(dateTimeInterval);
       window.removeEventListener('unviewedOperationsChanged', updateNotificationCount);
     };
-  }, [navigate]);
+  }, [navigate, user]);
 
   useEffect(() => {
     if (typeof logo !== 'string' || !logo) return;
@@ -157,25 +137,8 @@ function Payments() {
       .catch(() => {});
   }, []);
 
-  if (loading) {
-    return <PageLoader message={t.loading} />;
-  }
-
   if (!user) {
-    return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
-        minHeight: '100vh',
-        fontSize: '1.2rem',
-        backgroundColor: '#f5f7fa',
-        flexDirection: 'column',
-        gap: '20px'
-      }}>
-        <p>No user session found. Redirecting to login...</p>
-      </div>
-    );
+    return null;
   }
 
   const handleLogout = async () => {
@@ -459,6 +422,7 @@ function Payments() {
 
       const paymentsResponse = await getPayments();
       if (paymentsResponse.success && paymentsResponse.payments) {
+        putSalesData('payments', paymentsResponse);
         setPayments(paymentsResponse.payments);
       }
 
@@ -538,6 +502,7 @@ function Payments() {
       if (response.success) {
         const paymentsResponse = await getPayments();
         if (paymentsResponse.success && paymentsResponse.payments) {
+          putSalesData('payments', paymentsResponse);
           setPayments(paymentsResponse.payments);
         }
 

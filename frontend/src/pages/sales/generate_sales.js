@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader, { InlineDataLoader } from '../../components/PageLoader';
+import { InlineDataLoader } from '../../components/PageLoader';
 
 
 import { useNavigate, Link } from 'react-router-dom';
@@ -11,6 +11,7 @@ import './generateSalesForm.css';
 import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getCustomers, getSpareParts, createPayment } from '../../services/api';
+import { invalidateSalesData, loadSalesData, peekSalesData, readSalesUser } from './salesData';
 import { getCurrentDateTime } from '../../utils/dateTime';
 import ThemeToggle from '../../components/ThemeToggle';
 import LanguageSelector from '../../components/LanguageSelector';
@@ -20,14 +21,15 @@ import { useTranslation } from '../../utils/useTranslation';
 function GenerateSales() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const [user, setUser] = useState(null);
+  const [user] = useState(readSalesUser);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [loading, setLoading] = useState(true);
   const [notificationCount, setNotificationCount] = useState(0);
 
   const [customers, setCustomers] = useState([]);
   const [spareParts, setSpareParts] = useState([]);
-  const [loadingData, setLoadingData] = useState(true);
+  const [loadingData, setLoadingData] = useState(
+    () => !(peekSalesData('customers') && peekSalesData('spareParts'))
+  );
 
   const [selectedCustomerId, setSelectedCustomerId] = useState('');
   const [customerSearchInput, setCustomerSearchInput] = useState('');
@@ -40,34 +42,12 @@ function GenerateSales() {
   const [currentDateTime, setCurrentDateTime] = useState(getCurrentDateTime());
 
   useEffect(() => {
-    const userData = localStorage.getItem('user') || sessionStorage.getItem('user');
-
-    if (userData) {
-      try {
-        const parsedUser = JSON.parse(userData);
-        setUser(parsedUser);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error parsing user data:', error);
-        setLoading(false);
-        setTimeout(() => navigate('/login'), 2000);
-      }
-    } else {
-      setLoading(false);
-      setTimeout(() => navigate('/login'), 1000);
-    }
-  }, [navigate]);
+    if (!user) navigate('/login', { replace: true });
+  }, [navigate, user]);
 
   useEffect(() => {
-    const loadData = async () => {
-      setLoadingData(true);
-      try {
-        const [customersRes, sparePartsRes] = await Promise.all([
-          getCustomers(),
-          getSpareParts()
-        ]);
-
-        if (customersRes.success && customersRes.customers) {
+    const applyCustomers = (customersRes) => {
+        if (customersRes?.success && customersRes.customers) {
           const formattedCustomers = customersRes.customers.map(c => ({
             id: c.id,
             name: c.name,
@@ -82,8 +62,10 @@ function GenerateSales() {
           });
           setCustomers(formattedCustomers);
         }
+    };
 
-        if (sparePartsRes.success && sparePartsRes.spareParts) {
+    const applySpareParts = (sparePartsRes) => {
+        if (sparePartsRes?.success && sparePartsRes.spareParts) {
           const formattedParts = sparePartsRes.spareParts.map(p => ({
             id: p.id,
             name: p.part_name,
@@ -97,7 +79,22 @@ function GenerateSales() {
           }));
           setSpareParts(formattedParts);
         }
-      } catch (error) {
+    };
+
+    const cachedCustomers = peekSalesData('customers');
+    const cachedParts = peekSalesData('spareParts');
+    if (cachedCustomers) applyCustomers(cachedCustomers);
+    if (cachedParts) applySpareParts(cachedParts);
+
+    Promise.all([
+      loadSalesData('customers', getCustomers),
+      loadSalesData('spareParts', getSpareParts)
+    ])
+      .then(([customersRes, sparePartsRes]) => {
+        applyCustomers(customersRes);
+        applySpareParts(sparePartsRes);
+      })
+      .catch((error) => {
         console.error('Error loading data for sales generation:', error);
         Swal.fire({
           icon: 'error',
@@ -105,12 +102,8 @@ function GenerateSales() {
           text: error.message || 'Failed to load customers or spare parts. Please try again.',
           confirmButtonColor: '#1a3a5f'
         });
-      } finally {
-        setLoadingData(false);
-      }
-    };
-
-    loadData();
+      })
+      .finally(() => setLoadingData(false));
 
     // Update current date/time every second
     const dateTimeInterval = setInterval(() => {
@@ -146,10 +139,6 @@ function GenerateSales() {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-
-  if (loading) {
-    return <PageLoader message={t.loading} />;
-  }
 
   if (!user) {
     return null;
@@ -412,6 +401,8 @@ function GenerateSales() {
       if (!response || !response.success) {
         throw new Error(response?.message || 'Failed to save payment');
       }
+
+      invalidateSalesData('payments', 'spareParts');
 
       // Reset form
       setSelectedCustomerId('');

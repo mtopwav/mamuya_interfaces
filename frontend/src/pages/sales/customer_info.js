@@ -1,8 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import PageLoader from '../../components/PageLoader';
-
-
-
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import { FaChartLine, FaBox, FaUsers, FaBars, FaSignOutAlt, FaUser, FaPlus, FaSearch, FaEdit, FaPhone, FaIdCard, FaMapMarkerAlt, FaCreditCard, FaInfoCircle, FaFileInvoice, FaCalendarAlt, FaBell } from 'react-icons/fa';
@@ -11,6 +7,7 @@ import './customer_info.css';
 import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getCustomers, addCustomer, updateCustomer } from '../../services/api';
+import { invalidateSalesData, loadSalesData, peekSalesData, readSalesUser } from './salesData';
 
 import { getCurrentDateTime } from '../../utils/dateTime';
 import ThemeToggle from '../../components/ThemeToggle';
@@ -21,9 +18,8 @@ import { useTranslation } from '../../utils/useTranslation';
 function CustomerInfo() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const [user, setUser] = useState(null);
+  const [user] = useState(readSalesUser);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
@@ -40,29 +36,13 @@ function CustomerInfo() {
   });
 
   useEffect(() => {
-    // Get user data from storage
-    const userData = localStorage.getItem('user') || sessionStorage.getItem('user');
-    
-    if (userData) {
-      try {
-        const parsedUser = JSON.parse(userData);
-        setUser(parsedUser);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error parsing user data:', error);
-        setLoading(false);
-        setTimeout(() => navigate('/login'), 2000);
-      }
-    } else {
-      setLoading(false);
-      setTimeout(() => navigate('/login'), 1000);
+    if (!user) {
+      navigate('/login', { replace: true });
+      return undefined;
     }
 
-    // Load customers from database
-    const loadCustomers = async () => {
-      try {
-        const response = await getCustomers();
-        if (response.success && response.customers) {
+    const applyCustomers = (response) => {
+        if (response?.success && response.customers) {
           // Map database fields to component format
           const formattedCustomers = response.customers.map(customer => ({
             id: customer.id,
@@ -74,18 +54,19 @@ function CustomerInfo() {
           }));
           setCustomers(formattedCustomers);
         }
-      } catch (error) {
-        console.error('Error loading customers:', error);
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: error.message || 'Failed to load customers. Please try again.',
-          confirmButtonColor: '#1a3a5f'
-        });
-      }
     };
 
-    loadCustomers();
+    const cachedCustomers = peekSalesData('customers');
+    if (cachedCustomers) applyCustomers(cachedCustomers);
+    loadSalesData('customers', getCustomers).then(applyCustomers).catch((error) => {
+      console.error('Error loading customers:', error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: error.message || 'Failed to load customers. Please try again.',
+        confirmButtonColor: '#1a3a5f'
+      });
+    });
 
     // Update current date/time every second
     const dateTimeInterval = setInterval(() => {
@@ -103,27 +84,10 @@ function CustomerInfo() {
       clearInterval(dateTimeInterval);
       window.removeEventListener('unviewedOperationsChanged', updateNotificationCount);
     };
-  }, [navigate]);
-
-  if (loading) {
-    return <PageLoader message={t.loading} />;
-  }
+  }, [navigate, user]);
 
   if (!user) {
-    return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
-        minHeight: '100vh',
-        fontSize: '1.2rem',
-        backgroundColor: '#f5f7fa',
-        flexDirection: 'column',
-        gap: '20px'
-      }}>
-        <p>No user session found. Redirecting to login...</p>
-      </div>
-    );
+    return null;
   }
 
   const handleLogout = async () => {
@@ -249,6 +213,7 @@ function CustomerInfo() {
       const response = await addCustomer(customerData);
 
       if (response.success) {
+        invalidateSalesData('customers');
         // Map database fields to component format
         const newCustomer = {
           id: response.customer.id,
@@ -372,6 +337,7 @@ function CustomerInfo() {
       const response = await updateCustomer(editingCustomer.id, customerData);
 
       if (response.success) {
+        invalidateSalesData('customers');
         // Map database fields to component format
         const updatedCustomer = {
           id: response.customer.id,

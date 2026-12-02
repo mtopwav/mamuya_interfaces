@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import StyledDateInput from '../../components/StyledDateInput';
-import PageLoader from '../../components/PageLoader';
-
-
-
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import {
@@ -26,6 +22,7 @@ import './payments.css';
 import './salesHeader.css';
 import logo from '../../images/logo.png';
 import { getPayments } from '../../services/api';
+import { loadSalesData, peekSalesData, readSalesUser } from './salesData';
 import { formatDateTime, getCurrentDateTime } from '../../utils/dateTime';
 import ThemeToggle from '../../components/ThemeToggle';
 import LanguageSelector from '../../components/LanguageSelector';
@@ -35,9 +32,9 @@ import { useTranslation } from '../../utils/useTranslation';
 function SalesReports() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const [user, setUser] = useState(null);
+  const [user] = useState(readSalesUser);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [loading, setLoading] = useState(true);
+  const [dataLoading, setDataLoading] = useState(() => !peekSalesData('payments'));
   const [searchTerm, setSearchTerm] = useState('');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
@@ -47,31 +44,28 @@ function SalesReports() {
   const [logoDataUrl, setLogoDataUrl] = useState(null);
 
   useEffect(() => {
-    const userData = localStorage.getItem('user') || sessionStorage.getItem('user');
-
-    if (userData) {
-      try {
-        const parsedUser = JSON.parse(userData);
-        setUser(parsedUser);
-      } catch (error) {
-        console.error('Error parsing user data:', error);
-        setLoading(false);
-        setTimeout(() => navigate('/login'), 2000);
-        return;
-      }
-    } else {
-      setLoading(false);
-      setTimeout(() => navigate('/login'), 1000);
-      return;
+    if (!user) {
+      navigate('/login', { replace: true });
+      return undefined;
     }
 
-    const loadPayments = async () => {
-      try {
-        const response = await getPayments();
-        if (response.success && response.payments) {
-          setPayments(response.payments);
-        }
-      } catch (error) {
+    const applyPayments = (response) => {
+      if (response?.success && response.payments) {
+        setPayments(response.payments);
+      }
+    };
+
+    const cachedPayments = peekSalesData('payments');
+    if (cachedPayments) {
+      applyPayments(cachedPayments);
+      setDataLoading(false);
+    }
+
+    loadSalesData('payments', getPayments)
+      .then((response) => {
+        applyPayments(response);
+      })
+      .catch((error) => {
         console.error('Error loading payments for reports:', error);
         Swal.fire({
           icon: 'error',
@@ -79,12 +73,8 @@ function SalesReports() {
           text: error.message || 'Failed to load reports data. Please try again.',
           confirmButtonColor: '#1a3a5f'
         });
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadPayments();
+      })
+      .finally(() => setDataLoading(false));
 
     // Update current date/time every second
     const dateTimeInterval = setInterval(() => {
@@ -102,7 +92,7 @@ function SalesReports() {
       clearInterval(dateTimeInterval);
       window.removeEventListener('unviewedOperationsChanged', updateNotificationCount);
     };
-  }, [navigate]);
+  }, [navigate, user]);
 
   useEffect(() => {
     const logoSrc = typeof logo === 'string' ? logo : (logo && logo.default) ? logo.default : '';
@@ -120,27 +110,8 @@ function SalesReports() {
       .catch(() => {});
   }, []);
 
-  if (loading) {
-    return <PageLoader message={t.loading} />;
-  }
-
   if (!user) {
-    return (
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          minHeight: '100vh',
-          fontSize: '1.2rem',
-          backgroundColor: '#f5f7fa',
-          flexDirection: 'column',
-          gap: '20px'
-        }}
-      >
-        <p>No user session found. Redirecting to login...</p>
-      </div>
-    );
+    return null;
   }
 
   const handleLogout = async () => {
@@ -596,7 +567,7 @@ function SalesReports() {
                 {approvedPaymentsForTable.length === 0 ? (
                   <tr>
                     <td colSpan="5" className="no-data">
-                      No transactions found
+                      {dataLoading ? (t.loading || 'Loading...') : 'No transactions found'}
                     </td>
                   </tr>
                 ) : (
